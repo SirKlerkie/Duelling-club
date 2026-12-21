@@ -97,7 +97,14 @@ form.panel{display:grid;gap:12px}
 label.f{display:grid;gap:4px;font-size:15px;color:var(--dim)}
 </style>
 <main class="wrap" id="main"><p class="muted">Loading…</p></main>
-<footer><div class="thanks"><img src="img/footer.webp" alt="" width="1200" height="300"><p>Made possible by<b>The Sapphire Order</b></p></div></footer>
+<footer><div class="thanks"><svg viewBox="0 0 2048 512" role="img" aria-label="Made possible by The Sapphire Order">
+  <image href="img/footer.webp" width="2048" height="512"/>
+  <defs><path id="rib1" d="M860 202 C1050 198 1300 241 1620 266"/><path id="rib2" d="M860 272 C1050 268 1300 311 1620 336"/>
+  <filter id="tsh" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".8"/></filter></defs>
+  <g filter="url(#tsh)" text-anchor="middle" font-family="Cinzel, Georgia, serif">
+    <text font-size="44" font-weight="600" fill="#ffe3a0"><textPath href="#rib1" startOffset="50%">Made possible by</textPath></text>
+    <text font-size="58" font-weight="800" fill="#f0c060"><textPath href="#rib2" startOffset="50%">The Sapphire Order</textPath></text>
+  </g></svg></div></footer>
 
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:10px;max-width:calc(100% - 24px);z-index:9;box-shadow:0 10px 30px #0008}
@@ -130,9 +137,7 @@ tr.top1 .rank{color:var(--gold)}tr.meRow{background:#221f48}
 .how{display:block;width:100%;height:auto;margin:10px 0 4px}
 footer{padding:0 18px 40px}
 .thanks{position:relative;max-width:900px;margin:0 auto;container-type:inline-size}
-.thanks img{display:block;width:100%;height:auto;border-radius:12px}
-.thanks p{position:absolute;left:34%;right:17%;top:54%;transform:translateY(-50%);margin:0;text-align:center;font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.15;color:var(--gold2);text-shadow:0 2px 6px #000c;font-size:2.7cqw}
-.thanks p b{display:block;font-weight:800;font-size:3.8cqw;color:var(--gold)}
+.thanks svg{display:block;width:100%;height:auto;border-radius:12px}
 .setup{max-width:720px}.setup code{background:#0e0d22;padding:2px 6px;border-radius:5px}
 </style>
 
