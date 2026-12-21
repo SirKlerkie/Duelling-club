@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Duelling Club</title>
+<meta name="description" content="Challenge, referee and climb the ranks. Made possible by The Sapphire Order.">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-icon.png">
+<meta property="og:title" content="Duelling Club"><meta property="og:description" content="Challenge, referee and climb the ranks. Made possible by The Sapphire Order.">
+<meta property="og:image" content="https://sirklerkie.github.io/Duelling-club/img/og.jpg"><meta property="og:url" content="https://sirklerkie.github.io/Duelling-club/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#13112a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
@@ -34,9 +39,11 @@ input,select,textarea{background:#0e0d22;border:1px solid var(--line);border-rad
 <body>
 
 <style>
-header{background:radial-gradient(ellipse at 70% -20%,#3b2f78 0,transparent 60%),linear-gradient(#1b1838,#13112a);border-bottom:1px solid var(--line)}
+header{background:linear-gradient(90deg,#13112aee 0,#13112a99 45%,#13112a55 100%),linear-gradient(#13112a00 55%,#13112a),url(img/header.webp) center/cover;border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;gap:16px;padding:18px 0 8px;flex-wrap:wrap}
-.crest{width:52px;height:52px;flex:none}
+.crest{width:76px;height:76px;flex:none;filter:drop-shadow(0 4px 10px #000a)}
+.top{padding-top:22px}.brand h1{text-shadow:0 2px 12px #000}.brand p{text-shadow:0 1px 6px #000}
+nav button{white-space:nowrap}nav button img{width:22px;height:22px;vertical-align:-5px;margin-right:7px}
 .brand{flex:1 1 260px}.brand h1{font-size:clamp(28px,4vw,40px);letter-spacing:.02em}
 .brand p{margin:2px 0 0;color:var(--dim)}
 .me{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -49,15 +56,15 @@ nav .n{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font:70
 <header>
   <div class="wrap">
     <div class="top">
-      <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 56 12v18c0 15-10 26-24 31C18 56 8 45 8 30V12z" fill="#26224c" stroke="#f0c060" stroke-width="3"/><path d="m19 45 26-26M45 45 19 19" stroke="#f3ecdb" stroke-width="4" stroke-linecap="round"/><circle cx="45" cy="19" r="4" fill="#7fa8f0"/><circle cx="19" cy="19" r="4" fill="#e0605a"/></svg>
+      <img class="crest" src="img/logo.webp" alt="" width="76" height="76">
       <div class="brand"><h1>Duelling Club</h1><p>Challenge, referee and climb the ranks</p></div>
       <div class="me" id="me"></div>
     </div>
     <nav role="tablist" id="nav">
-      <button role="tab" data-v="duels">Duels</button>
-      <button role="tab" data-v="players">Duellists</button>
-      <button role="tab" data-v="tournaments">Tournaments</button>
-      <button role="tab" data-v="admin" hidden>Admin<span class="n" id="flags" hidden></span></button>
+      <button role="tab" data-v="duels"><img src="img/tab1.webp" alt="">Duels</button>
+      <button role="tab" data-v="players"><img src="img/tab2.webp" alt="">Duellists</button>
+      <button role="tab" data-v="tournaments"><img src="img/tab3.webp" alt="">Tournaments</button>
+      <button role="tab" data-v="admin" hidden><img src="img/tab4.webp" alt="">Admin<span class="n" id="flags" hidden></span></button>
     </nav>
   </div>
 </header>
@@ -90,6 +97,7 @@ form.panel{display:grid;gap:12px}
 label.f{display:grid;gap:4px;font-size:15px;color:var(--dim)}
 </style>
 <main class="wrap" id="main"><p class="muted">Loading…</p></main>
+<footer><div class="thanks"><img src="img/footer.webp" alt="" width="1200" height="300"><p>Made possible by<b>The Sapphire Order</b></p></div></footer>
 
 <style>
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:10px;max-width:calc(100% - 24px);z-index:9;box-shadow:0 10px 30px #0008}
@@ -118,6 +126,13 @@ tr.top1 .rank{color:var(--gold)}tr.meRow{background:#221f48}
 .m .meta{background:#17152f;padding:6px 10px;font-size:14px;color:var(--dim);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .champ{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#4a3c18,var(--panel));border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:18px}
 .champ b{font-family:Cinzel,serif;font-size:22px;color:var(--gold)}
+.empty .eimg{display:block;margin:0 auto 8px;width:120px;height:120px;object-fit:contain}
+.how{display:block;width:100%;height:auto;margin:10px 0 4px}
+footer{padding:0 18px 40px}
+.thanks{position:relative;max-width:900px;margin:0 auto;container-type:inline-size}
+.thanks img{display:block;width:100%;height:auto;border-radius:12px}
+.thanks p{position:absolute;left:34%;right:17%;top:54%;transform:translateY(-50%);margin:0;text-align:center;font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.15;color:var(--gold2);text-shadow:0 2px 6px #000c;font-size:2.7cqw}
+.thanks p b{display:block;font-weight:800;font-size:3.8cqw;color:var(--gold)}
 .setup{max-width:720px}.setup code{background:#0e0d22;padding:2px 6px;border-radius:5px}
 </style>
 
@@ -134,7 +149,7 @@ const P = id => D.profiles.find(p => p.id === id);
 const me = () => user && P(user.id);
 const isAdmin = () => !!(me() && me().is_admin);
 const name = id => id ? (P(id)?.name || 'Unknown') : '';
-const av = id => { const p = P(id); return p?.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : `<span class="av" aria-hidden="true"></span>`; };
+const av = id => { const p = P(id); return p?.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : `<img class="av" src="img/avatar.webp" alt="">`; };
 const when = t => t ? new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 const inDuel = d => user && [d.duelist_a, d.duelist_b, d.referee].includes(user.id);
 const myVote = d => D.reports.find(r => r.duel_id === d.id && r.reporter === user?.id);
@@ -170,6 +185,7 @@ function renderMe() {
   $('#logout').onclick = async () => { await sb.auth.signOut(); user = null; render(); };
 }
 const login = () => sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
+const emptyBox = (img, txt) => `<div class="empty"><img class="eimg" src="img/${img}.webp" alt="" width="120" height="120"><div>${txt}</div></div>`;
 const needLogin = `<div class="empty">Log in with Discord to take part. <button class="gold small" data-login>Log in</button></div>`;
 
 // ---------- one duel ----------
@@ -205,7 +221,7 @@ function vDuels() {
   const mine = user ? D.duels.filter(d => inDuel(d) && ['open', 'waiting', 'ready', 'disputed'].includes(d.status)) : [];
   const open = D.duels.filter(d => ['open'].includes(d.status) && !inDuel(d)).sort((a, b) => (a.scheduled_at || '9') < (b.scheduled_at || '9') ? -1 : 1);
   const done = D.duels.filter(d => d.status === 'done').sort((a, b) => b.finished_at < a.finished_at ? -1 : 1).slice(0, 12);
-  const list = (a, none) => a.length ? `<div class="cards">${a.map(d => duelCard(d)).join('')}</div>` : `<div class="empty">${none}</div>`;
+  const list = (a, none, img) => a.length ? `<div class="cards">${a.map(d => duelCard(d)).join('')}</div>` : emptyBox(img, none);
   const form = user ? `<form class="panel" id="newDuel">
       <h2 style="font-size:20px;margin:0">Start a duel</h2>
       <div class="seg" role="radiogroup" aria-label="I join as"><label><input type="radio" name="as" value="duelist" checked> Duelist</label><label><input type="radio" name="as" value="referee"> Referee</label></div>
@@ -213,11 +229,11 @@ function vDuels() {
       <label class="f">Where or what (optional)<input id="dNote" maxlength="200" placeholder="e.g. Duelling Club stage, wands only"></label>
       <button class="gold">Post duel</button>
       <p class="muted" style="margin:0;font-size:15px">Others can join as your opponent or referee. When the duel is over, all three of you report who won.</p>
-    </form>` : `<div class="panel"><h2 style="font-size:20px">How it works</h2><p class="muted">Post a duel, or join one as duelist or referee. Afterwards all three report the winner. If the results don't match, the duel is flagged for an admin.</p>${needLogin}</div>`;
+    </form>` : `<div class="panel"><h2 style="font-size:20px">How it works</h2><img class="how" src="img/how.webp" alt="Post a duel, duel with a referee, all three report the winner"><p class="muted">Post a duel, or join one as duelist or referee. Afterwards all three report the winner. If the results don't match, the duel is flagged for an admin.</p>${needLogin}</div>`;
   return `<div class="grid"><div>
-      ${user ? `<section><h2>Your duels<small>${mine.length}</small></h2>${list(mine, 'You are not in any duel right now.')}</section>` : ''}
-      <section><h2>Looking for people<small>${open.length}</small></h2>${list(open, 'No open duels. Start one!')}</section>
-      <section><h2>Recent results</h2>${list(done, 'No results yet.')}</section>
+      ${user ? `<section><h2>Your duels<small>${mine.length}</small></h2>${list(mine, 'You are not in any duel right now.', 'e-duels')}</section>` : ''}
+      <section><h2>Looking for people<small>${open.length}</small></h2>${list(open, 'No open duels. Start one!', 'e-duels')}</section>
+      <section><h2>Recent results</h2>${list(done, 'No results yet.', 'e-results')}</section>
     </div><aside>${form}</aside></div>`;
 }
 
@@ -231,12 +247,12 @@ function vPlayers() {
     ${rows.map((p, i) => { const g = p.wins + p.losses; return `<tr class="${i === 0 && p.wins ? 'top1' : ''}${user && p.id === user.id ? ' meRow' : ''}"><td class="rank">${i + 1}</td>
       <td><div class="who" style="font-size:17px">${av(p.id)}<span>${esc(p.name)}</span><span class="tags">${p.is_duelist ? '<span class="badge">Duelist</span>' : ''}${p.is_referee ? '<span class="badge">Referee</span>' : ''}${p.is_admin ? '<span class="badge b-done">Admin</span>' : ''}</span></div></td>
       <td class="n">${p.wins}</td><td class="n">${p.losses}</td><td class="n">${g ? Math.round(100 * p.wins / g) + '%' : '–'}</td><td class="n">${p.refereed}</td><td class="n">${p.titles ? '🏆 ' + p.titles : '–'}</td></tr>`; }).join('')}
-    </tbody></table></div>` : '<div class="empty">Nobody has signed up yet.</div>'}</section>`;
+    </tbody></table></div>` : emptyBox('e-signup', 'Nobody has signed up yet.')}</section>`;
 }
 
 const roundName = (r, n) => r === n ? 'Final' : r === n - 1 ? 'Semi-finals' : r === n - 2 ? 'Quarter-finals' : 'Round ' + r;
 function vTournaments() {
-  if (!D.tournaments.length) return `<section><h2>Tournaments</h2><div class="empty">No tournaments yet.${isAdmin() ? ' Create one in the Admin tab.' : ''}</div></section>`;
+  if (!D.tournaments.length) return `<section><h2>Tournaments</h2>${emptyBox('e-tourn', 'No tournaments yet.' + (isAdmin() ? ' Create one in the Admin tab.' : ''))}</section>`;
   if (!tSel || !D.tournaments.find(t => t.id === tSel)) tSel = (D.tournaments.find(t => t.status === 'running') || D.tournaments[0]).id;
   const lbl = { signup: 'Sign-up open', running: 'In progress', finished: 'Finished' };
   const cards = D.tournaments.map(t => { const n = D.entries.filter(e => e.tournament_id === t.id).length; return `<button class="tcard${t.id === tSel ? ' sel' : ''}" data-t="${t.id}"><h3>${esc(t.name)}</h3><span><span class="badge ${t.status === 'signup' ? 'b-open' : t.status === 'running' ? 'b-ready' : 'b-done'}">${lbl[t.status]}</span> <span class="muted">${n} duellist${n === 1 ? '' : 's'}${t.starts_at ? ', ' + when(t.starts_at) : ''}</span></span></button>`; }).join('');
@@ -261,7 +277,7 @@ function vTournaments() {
       if (user && m.status === 'open' && m.referee === user.id) a = `<button class="ghost small" data-leave="${m.id}">Stop refereeing</button>`;
       return `<div class="m ${m.status === 'ready' ? 'ready' : ''}${m.status === 'disputed' ? ' flag' : ''}${inDuel(m) ? ' minem' : ''}">${pl(m, m.duelist_a, m.duelist_b, m.slot * 2)}${m.status === 'bye' ? '' : pl(m, m.duelist_b, m.duelist_a, m.slot * 2 + 1)}<div class="meta">${meta}${a}</div></div>`;
     };
-    const champ = t.winner ? `<div class="champ"><span style="font-size:34px" aria-hidden="true">🏆</span>${av(t.winner)}<div><div class="muted">Champion</div><b>${esc(name(t.winner))}</b></div></div>` : '';
+    const champ = t.winner ? `<div class="champ"><img src="img/trophy.webp" alt="" width="64" height="64">${av(t.winner)}<div><div class="muted">Champion</div><b>${esc(name(t.winner))}</b></div></div>` : '';
     body = champ + `<div class="bracket">${Array.from({ length: R }, (_, i) => `<div class="round"><h3>${roundName(i + 1, R)}</h3><div class="ms">${ms.filter(m => m.round === i + 1).sort((a, b) => a.slot - b.slot).map(box).join('')}</div></div>`).join('')}</div>`;
   }
   return `<section><h2>Tournaments</h2><div class="tlist">${cards}</div><h2>${esc(t.name)}</h2>${body}</section>`;
@@ -277,7 +293,7 @@ function vAdmin() {
   const sign = D.tournaments.filter(t => t.status !== 'finished');
   const admins = D.profiles.slice().sort((a, b) => b.is_admin - a.is_admin || a.name.localeCompare(b.name));
   return `<div class="grid"><div>
-    <section><h2>Flagged duels<small>${flagged.length}</small></h2>${flagged.length ? `<div class="cards">${fl}</div>` : '<div class="empty">Nothing to look into.</div>'}</section>
+    <section><h2>Flagged duels<small>${flagged.length}</small></h2>${flagged.length ? `<div class="cards">${fl}</div>` : emptyBox('e-admin', 'Nothing to look into.')}</section>
     <section><h2>Tournaments</h2>${sign.length ? `<div class="cards">${sign.map(t => { const n = D.entries.filter(e => e.tournament_id === t.id).length; return `<div class="duel"><div class="dh"><b style="color:var(--ink);font-size:18px">${esc(t.name)}</b><span>${n} signed up</span>${t.starts_at ? `<span>${when(t.starts_at)}</span>` : ''}</div><div class="acts">${t.status === 'signup' ? `<button class="gold small" data-tstart="${t.id}" ${n < 2 ? 'disabled' : ''}>Close sign-up and draw bracket</button>` : '<span class="badge b-ready">Running</span>'}<button class="red small" data-tdel="${t.id}">Delete</button></div></div>`; }).join('')}</div>` : '<div class="empty">No open tournaments.</div>'}</section>
     <section><h2>Admins</h2><div class="panel"><div class="scroll"><table><tbody>${admins.map(p => `<tr><td><div class="who" style="font-size:16px">${av(p.id)}${esc(p.name)}</div></td><td class="n"><button class="small ${p.is_admin ? 'red' : ''}" data-admin="${p.id}" data-on="${!p.is_admin}" ${user && p.id === user.id ? 'disabled' : ''}>${p.is_admin ? 'Remove admin' : 'Make admin'}</button></td></tr>`).join('')}</tbody></table></div></div></section>
   </div><aside><form class="panel" id="newT"><h2 style="font-size:20px;margin:0">New tournament</h2>
