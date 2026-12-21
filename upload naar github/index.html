@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duelling Club</title>
+<meta name="description" content="Challenge, referee and climb the ranks. Made possible by The Sapphire Order.">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-icon.png">
+<meta property="og:title" content="Duelling Club"><meta property="og:description" content="Challenge, referee and climb the ranks. Made possible by The Sapphire Order.">
+<meta property="og:image" content="https://sirklerkie.github.io/Duelling-club/img/og.jpg"><meta property="og:url" content="https://sirklerkie.github.io/Duelling-club/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#13112a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  // ===== Fill these in (Supabase > Project Settings > API). Both are safe to be public. =====
+  window.CONFIG = {
+    SUPABASE_URL: 'https://ihcuzvaocmxiuxkbzlui.supabase.co',
+    SUPABASE_KEY: 'sb_publishable_YQ4Cs_Axm7qreS5KNW3DIg_oJlHPmzT',
+  };
+</script>
+<style>
+:root{--night:#13112a;--panel:#1d1a3c;--panel2:#26224c;--line:#3a3570;--ink:#f3ecdb;--dim:#b4acd6;--gold:#f0c060;--gold2:#ffe3a0;--red:#e0605a;--green:#7fcf8a;--blue:#7fa8f0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;padding:9px 16px;min-height:44px;background:var(--panel2);font-weight:700}
+button:hover{background:var(--line)}button:disabled{opacity:.5;cursor:default}
+button.gold{background:var(--gold);color:#1b1530}button.gold:hover{background:var(--gold2)}
+button.red{background:#5a2236;color:#ffd3d0}button.ghost{background:none;border:1px solid var(--line)}
+button.small{min-height:34px;padding:5px 11px;font-size:15px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{background:#0e0d22;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.muted{color:var(--dim)}.gold-t{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(90deg,#13112aee 0,#13112a99 45%,#13112a55 100%),linear-gradient(#13112a00 55%,#13112a),url(img/header.webp) center/cover;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;padding:18px 0 8px;flex-wrap:wrap}
+.crest{width:76px;height:76px;flex:none;filter:drop-shadow(0 4px 10px #000a)}
+.top{padding-top:22px}.brand h1{text-shadow:0 2px 12px #000}.brand p{text-shadow:0 1px 6px #000}
+nav button{white-space:nowrap}nav button img{width:22px;height:22px;vertical-align:-5px;margin-right:7px}
+.brand{flex:1 1 260px}.brand h1{font-size:clamp(28px,4vw,40px);letter-spacing:.02em}
+.brand p{margin:2px 0 0;color:var(--dim)}
+.me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.me img,.av{width:34px;height:34px;border-radius:50%;background:var(--panel2);object-fit:cover;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;padding-top:8px}
+nav button{background:none;border-radius:8px 8px 0 0;color:var(--dim);font-family:Cinzel,serif;font-size:16px;padding:10px 18px}
+nav button[aria-selected=true]{background:var(--night);color:var(--gold);box-shadow:inset 0 3px var(--gold)}
+nav .n{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font:700 13px "Alegreya Sans",sans-serif;margin-left:6px}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <img class="crest" src="img/logo.webp" alt="" width="76" height="76">
+      <div class="brand"><h1>Duelling Club</h1><p>Challenge, referee and climb the ranks</p></div>
+      <div class="me" id="me"></div>
+    </div>
+    <nav role="tablist" id="nav">
+      <button role="tab" data-v="duels"><img src="img/tab1.webp" alt="">Duels</button>
+      <button role="tab" data-v="players"><img src="img/tab2.webp" alt="">Duellists</button>
+      <button role="tab" data-v="tournaments"><img src="img/tab3.webp" alt="">Tournaments</button>
+      <button role="tab" data-v="admin" hidden><img src="img/tab4.webp" alt="">Admin<span class="n" id="flags" hidden></span></button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main.wrap{padding:28px 18px 64px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+section+section{margin-top:28px}
+h2{font-size:24px;margin-bottom:12px}h2 small{font:500 16px "Alegreya Sans",sans-serif;color:var(--dim);margin-left:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.empty{color:var(--dim);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+.cards{display:grid;gap:12px}
+.duel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.duel.mine{border-color:#6a5bc0}.duel.flag{border-color:var(--red)}
+.dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--dim)}
+.badge{font:700 13px "Alegreya Sans",sans-serif;padding:2px 9px;border-radius:20px;background:var(--panel2);color:var(--dim)}
+.b-open{background:#2a3a6a;color:#cfe0ff}.b-ready{background:#2d5a3a;color:#cff5d6}.b-disputed{background:#6a2430;color:#ffd5d0}.b-done{background:#4a3c18;color:var(--gold2)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:12px 0}
+.who{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.who.r{justify-content:flex-end;text-align:right}.who.win{color:var(--gold)}
+.vsx{font-family:Cinzel,serif;color:var(--dim)}
+.ref{font-size:15px;color:var(--dim);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.note{font-style:italic;color:var(--ink)}
+.slot{color:var(--dim);font-weight:500;font-style:italic}
+form.panel{display:grid;gap:12px}
+.seg{display:flex;gap:6px}.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:700}
+.seg input{width:auto}.seg label:has(input:checked){background:var(--gold);color:#1b1530;border-color:var(--gold)}
+label.f{display:grid;gap:4px;font-size:15px;color:var(--dim)}
+</style>
+<main class="wrap" id="main"><p class="muted">Loading…</p></main>
+<footer><div class="thanks"><img src="img/footer.webp" alt="" width="1200" height="300"><p>Made possible by<b>The Sapphire Order</b></p></div></footer>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:10px;max-width:calc(100% - 24px);z-index:9;box-shadow:0 10px 30px #0008}
+.toast.err{border-color:var(--red)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--dim);font-weight:500}td.n{text-align:right;font-variant-numeric:tabular-nums}th.n{text-align:right}
+.rank{font-family:Cinzel,serif;color:var(--dim);width:2.5em}
+tr.top1 .rank{color:var(--gold)}tr.meRow{background:#221f48}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.roles{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.roles label{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700}
+.roles input{width:20px;height:20px}
+.filter{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.filter button[aria-pressed=true]{background:var(--gold);color:#1b1530}
+.scroll{overflow-x:auto}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:24px}
+.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;text-align:left;font-weight:400}
+.tcard.sel{border-color:var(--gold)}.tcard h3{font-size:19px}
+.bracket{display:flex;gap:28px;overflow-x:auto;padding-bottom:12px}
+.round{display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:230px;flex:none}.ms{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.round h3{font-size:15px;color:var(--dim);text-align:center;margin-bottom:4px}
+.m{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+.m.ready{border-color:#3f7a50}.m.flag{border-color:var(--red)}.m.minem{box-shadow:0 0 0 2px #6a5bc0}
+.m .p{display:flex;align-items:center;gap:8px;padding:7px 10px;min-height:40px}.m .p+.p{border-top:1px solid var(--line)}
+.m .p.win{color:var(--gold);font-weight:700}.m .p.lose{color:var(--dim);text-decoration:line-through}
+.m .p .av{width:24px;height:24px}
+.m .meta{background:#17152f;padding:6px 10px;font-size:14px;color:var(--dim);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.champ{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#4a3c18,var(--panel));border:1px solid var(--gold);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.champ b{font-family:Cinzel,serif;font-size:22px;color:var(--gold)}
+.empty .eimg{display:block;margin:0 auto 8px;width:120px;height:120px;object-fit:contain}
+.how{display:block;width:100%;height:auto;margin:10px 0 4px}
+footer{padding:0 18px 40px}
+.thanks{position:relative;max-width:900px;margin:0 auto;container-type:inline-size}
+.thanks img{display:block;width:100%;height:auto;border-radius:12px}
+.thanks p{position:absolute;left:34%;right:17%;top:54%;transform:translateY(-50%);margin:0;text-align:center;font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.15;color:var(--gold2);text-shadow:0 2px 6px #000c;font-size:2.7cqw}
+.thanks p b{display:block;font-weight:800;font-size:3.8cqw;color:var(--gold)}
+.setup{max-width:720px}.setup code{background:#0e0d22;padding:2px 6px;border-radius:5px}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+const C = window.CONFIG, $ = s => document.querySelector(s), main = $('#main');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let sb = window.TEST_CLIENT || null, user = null, D = { profiles: [], board: [], duels: [], tournaments: [], entries: [], reports: [] };
+let view = (location.hash || '#duels').slice(1), tSel = null, pFilter = 'all', busy = false;
+
+// ---------- helpers ----------
+const P = id => D.profiles.find(p => p.id === id);
+const me = () => user && P(user.id);
+const isAdmin = () => !!(me() && me().is_admin);
+const name = id => id ? (P(id)?.name || 'Unknown') : '';
+const av = id => { const p = P(id); return p?.avatar ? `<img class="av" src="${esc(p.avatar)}" alt="">` : `<img class="av" src="img/avatar.webp" alt="">`; };
+const when = t => t ? new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const inDuel = d => user && [d.duelist_a, d.duelist_b, d.referee].includes(user.id);
+const myVote = d => D.reports.find(r => r.duel_id === d.id && r.reporter === user?.id);
+function toast(msg, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.setAttribute('role', 'status'); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), err ? 6000 : 3000); }
+
+async function rpc(fn, args, ok) {
+  if (busy) return; busy = true;
+  try { const { data, error } = await sb.rpc(fn, args); if (error) throw error; if (ok) toast(typeof ok === 'function' ? ok(data) : ok); await load(); }
+  catch (e) { toast(e.message || String(e), true); } finally { busy = false; }
+}
+
+async function load() {
+  const since = new Date(Date.now() - 60 * 864e5).toISOString();
+  const [p, b, d, t, e] = await Promise.all([
+    sb.from('profiles').select('*'),
+    sb.from('leaderboard').select('*'),
+    sb.from('duels').select('*').or(`status.in.(open,waiting,ready,disputed),finished_at.gte.${since},tournament_id.not.is.null`).order('created_at', { ascending: false }).limit(1000),
+    sb.from('tournaments').select('*').order('created_at', { ascending: false }),
+    sb.from('tournament_entries').select('*'),
+  ]);
+  for (const r of [p, b, d, t, e]) if (r.error) { toast(r.error.message, true); return; }
+  D = { profiles: p.data, board: b.data, duels: d.data, tournaments: t.data, entries: e.data, reports: [] };
+  const live = D.duels.filter(x => ['ready', 'disputed'].includes(x.status)).map(x => x.id);
+  if (live.length) { const r = await sb.from('reports').select('*').in('duel_id', live); if (!r.error) D.reports = r.data; }
+  render();
+}
+
+// ---------- header ----------
+function renderMe() {
+  const box = $('#me');
+  if (!user) { box.innerHTML = `<button class="gold" id="login">Log in with Discord</button>`; $('#login').onclick = login; return; }
+  box.innerHTML = `${av(user.id)}<span>${esc(name(user.id))}</span><button class="ghost small" id="logout">Log out</button>`;
+  $('#logout').onclick = async () => { await sb.auth.signOut(); user = null; render(); };
+}
+const login = () => sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
+const emptyBox = (img, txt) => `<div class="empty"><img class="eimg" src="img/${img}.webp" alt="" width="120" height="120"><div>${txt}</div></div>`;
+const needLogin = `<div class="empty">Log in with Discord to take part. <button class="gold small" data-login>Log in</button></div>`;
+
+// ---------- one duel ----------
+function duelCard(d, compact) {
+  const won = id => d.winner && d.winner === id ? ' win' : '';
+  const side = (id, cls) => id ? `<div class="who${cls}${won(id)}">${cls ? '' : av(id)}<span>${esc(name(id))}</span>${cls ? av(id) : ''}</div>` : `<div class="who${cls}"><span class="slot">Open spot</span></div>`;
+  const lbl = { open: 'Looking for people', waiting: 'Waiting', ready: 'Ready to duel', disputed: 'Flagged', done: 'Finished', cancelled: 'Cancelled' }[d.status];
+  const t = d.tournament_id && D.tournaments.find(x => x.id === d.tournament_id);
+  let acts = '';
+  if (user && ['open', 'waiting'].includes(d.status) && !inDuel(d)) {
+    if (!d.tournament_id && (!d.duelist_a || !d.duelist_b)) acts += `<button class="gold small" data-join="${d.id}" data-as="duelist">Join as duelist</button>`;
+    if (!d.referee) acts += `<button class="small" data-join="${d.id}" data-as="referee">Referee this duel</button>`;
+  }
+  if (inDuel(d) && d.status === 'ready') {
+    const v = myVote(d);
+    acts += `<div style="width:100%" class="muted">${v ? `You said <b class="gold-t">${esc(name(v.winner))}</b> won. Waiting for the others, you can still change it.` : 'After the duel: who won?'}</div>`
+      + [d.duelist_a, d.duelist_b].map(id => `<button class="${v && v.winner === id ? 'gold' : ''} small" data-vote="${d.id}" data-w="${id}">${esc(name(id))} won</button>`).join('');
+  }
+  if (inDuel(d) && ['open', 'waiting', 'ready'].includes(d.status) && !myVote(d) && !(d.tournament_id && d.referee !== user.id)) acts += `<button class="ghost small" data-leave="${d.id}">Leave</button>`;
+  if (user && !d.tournament_id && ['open', 'ready'].includes(d.status) && (d.created_by === user.id || isAdmin())) acts += `<button class="red small" data-cancel="${d.id}">Cancel duel</button>`;
+  const flag = d.status === 'disputed' ? `<p class="muted" style="margin:10px 0 0">The three results do not match. An admin will look into who won.</p>` : '';
+  const res = d.status === 'done' && d.resolved_by ? `<p class="muted" style="margin:10px 0 0">Decided by ${esc(name(d.resolved_by))}${d.resolved_note ? ': ' + esc(d.resolved_note) : ''}</p>` : '';
+  return `<article class="duel${inDuel(d) ? ' mine' : ''}${d.status === 'disputed' ? ' flag' : ''}">
+    <div class="dh"><span class="badge b-${d.status}">${lbl}</span>${t ? `<span>${esc(t.name)}, round ${d.round}</span>` : ''}${d.scheduled_at ? `<span>${when(d.scheduled_at)}</span>` : ''}${d.note ? `<span class="note">${esc(d.note)}</span>` : ''}</div>
+    <div class="vs">${side(d.duelist_a, '')}<span class="vsx">vs</span>${side(d.duelist_b, ' r')}</div>
+    <div class="ref">Referee: ${d.referee ? `${av(d.referee)}<b>${esc(name(d.referee))}</b>` : '<span class="slot">needed</span>'}</div>
+    ${flag}${res}${acts ? `<div class="acts">${acts}</div>` : ''}
+  </article>`;
+}
+
+// ---------- views ----------
+function vDuels() {
+  const mine = user ? D.duels.filter(d => inDuel(d) && ['open', 'waiting', 'ready', 'disputed'].includes(d.status)) : [];
+  const open = D.duels.filter(d => ['open'].includes(d.status) && !inDuel(d)).sort((a, b) => (a.scheduled_at || '9') < (b.scheduled_at || '9') ? -1 : 1);
+  const done = D.duels.filter(d => d.status === 'done').sort((a, b) => b.finished_at < a.finished_at ? -1 : 1).slice(0, 12);
+  const list = (a, none, img) => a.length ? `<div class="cards">${a.map(d => duelCard(d)).join('')}</div>` : emptyBox(img, none);
+  const form = user ? `<form class="panel" id="newDuel">
+      <h2 style="font-size:20px;margin:0">Start a duel</h2>
+      <div class="seg" role="radiogroup" aria-label="I join as"><label><input type="radio" name="as" value="duelist" checked> Duelist</label><label><input type="radio" name="as" value="referee"> Referee</label></div>
+      <label class="f">When (optional, your own time)<input type="datetime-local" id="dWhen"></label>
+      <label class="f">Where or what (optional)<input id="dNote" maxlength="200" placeholder="e.g. Duelling Club stage, wands only"></label>
+      <button class="gold">Post duel</button>
+      <p class="muted" style="margin:0;font-size:15px">Others can join as your opponent or referee. When the duel is over, all three of you report who won.</p>
+    </form>` : `<div class="panel"><h2 style="font-size:20px">How it works</h2><img class="how" src="img/how.webp" alt="Post a duel, duel with a referee, all three report the winner"><p class="muted">Post a duel, or join one as duelist or referee. Afterwards all three report the winner. If the results don't match, the duel is flagged for an admin.</p>${needLogin}</div>`;
+  return `<div class="grid"><div>
+      ${user ? `<section><h2>Your duels<small>${mine.length}</small></h2>${list(mine, 'You are not in any duel right now.', 'e-duels')}</section>` : ''}
+      <section><h2>Looking for people<small>${open.length}</small></h2>${list(open, 'No open duels. Start one!', 'e-duels')}</section>
+      <section><h2>Recent results</h2>${list(done, 'No results yet.', 'e-results')}</section>
+    </div><aside>${form}</aside></div>`;
+}
+
+function vPlayers() {
+  let rows = D.board.filter(p => pFilter === 'ref' ? p.is_referee : pFilter === 'duel' ? p.is_duelist : p.is_duelist || p.is_referee || p.wins + p.losses + p.refereed > 0);
+  rows.sort((a, b) => b.wins - a.wins || (b.wins / (b.wins + b.losses || 1)) - (a.wins / (a.wins + a.losses || 1)) || a.losses - b.losses || b.refereed - a.refereed || a.name.localeCompare(b.name));
+  const m = me(), roles = m ? `<div class="roles"><label><input type="checkbox" id="rDuel" ${m.is_duelist ? 'checked' : ''}> I want to duel</label><label><input type="checkbox" id="rRef" ${m.is_referee ? 'checked' : ''}> I can referee</label></div>` : '';
+  const f = [['all', 'Everyone'], ['duel', 'Duellists'], ['ref', 'Referees']].map(([k, l]) => `<button class="small" aria-pressed="${pFilter === k}" data-pf="${k}">${l}</button>`).join('');
+  return `<section><h2>Duellists<small>${rows.length} signed up</small></h2>${roles}<div class="filter">${f}</div>
+    ${rows.length ? `<div class="scroll"><table><thead><tr><th>#</th><th>Name</th><th class="n">Won</th><th class="n">Lost</th><th class="n">Win %</th><th class="n">Refereed</th><th class="n">Titles</th></tr></thead><tbody>
+    ${rows.map((p, i) => { const g = p.wins + p.losses; return `<tr class="${i === 0 && p.wins ? 'top1' : ''}${user && p.id === user.id ? ' meRow' : ''}"><td class="rank">${i + 1}</td>
+      <td><div class="who" style="font-size:17px">${av(p.id)}<span>${esc(p.name)}</span><span class="tags">${p.is_duelist ? '<span class="badge">Duelist</span>' : ''}${p.is_referee ? '<span class="badge">Referee</span>' : ''}${p.is_admin ? '<span class="badge b-done">Admin</span>' : ''}</span></div></td>
+      <td class="n">${p.wins}</td><td class="n">${p.losses}</td><td class="n">${g ? Math.round(100 * p.wins / g) + '%' : '–'}</td><td class="n">${p.refereed}</td><td class="n">${p.titles ? '🏆 ' + p.titles : '–'}</td></tr>`; }).join('')}
+    </tbody></table></div>` : emptyBox('e-signup', 'Nobody has signed up yet.')}</section>`;
+}
+
+const roundName = (r, n) => r === n ? 'Final' : r === n - 1 ? 'Semi-finals' : r === n - 2 ? 'Quarter-finals' : 'Round ' + r;
+function vTournaments() {
+  if (!D.tournaments.length) return `<section><h2>Tournaments</h2>${emptyBox('e-tourn', 'No tournaments yet.' + (isAdmin() ? ' Create one in the Admin tab.' : ''))}</section>`;
+  if (!tSel || !D.tournaments.find(t => t.id === tSel)) tSel = (D.tournaments.find(t => t.status === 'running') || D.tournaments[0]).id;
+  const lbl = { signup: 'Sign-up open', running: 'In progress', finished: 'Finished' };
+  const cards = D.tournaments.map(t => { const n = D.entries.filter(e => e.tournament_id === t.id).length; return `<button class="tcard${t.id === tSel ? ' sel' : ''}" data-t="${t.id}"><h3>${esc(t.name)}</h3><span><span class="badge ${t.status === 'signup' ? 'b-open' : t.status === 'running' ? 'b-ready' : 'b-done'}">${lbl[t.status]}</span> <span class="muted">${n} duellist${n === 1 ? '' : 's'}${t.starts_at ? ', ' + when(t.starts_at) : ''}</span></span></button>`; }).join('');
+  const t = D.tournaments.find(x => x.id === tSel), ents = D.entries.filter(e => e.tournament_id === t.id), joined = user && ents.some(e => e.user_id === user.id);
+  let body;
+  if (t.status === 'signup') {
+    body = `<div class="panel"><p>${ents.length} duellist${ents.length === 1 ? ' has' : 's have'} signed up. When an admin starts the tournament, the bracket is drawn at random. With an odd number, some duellists get a free pass to the next round.</p>
+      ${user ? (joined ? `<button class="ghost" data-tleave="${t.id}">Withdraw</button>` : `<button class="gold" data-tjoin="${t.id}">Sign me up</button>`) : needLogin}
+      ${ents.length ? `<div class="tags" style="margin-top:14px">${ents.map(e => `<span class="badge" style="display:inline-flex;gap:6px;align-items:center;padding:3px 10px 3px 3px">${av(e.user_id).replace('class="av"', 'class="av" style="width:22px;height:22px"')}${esc(name(e.user_id))}</span>`).join('')}</div>` : ''}</div>`;
+  } else {
+    const ms = D.duels.filter(d => d.tournament_id === t.id), R = Math.max(...ms.map(m => m.round));
+    const pl = (m, id, other, from) => {
+      if (!id) return `<div class="p"><span class="slot">${m.round > 1 ? `Winner of ${roundName(m.round - 1, R).toLowerCase()} match ${from + 1}` : 'Free pass'}</span></div>`;
+      const st = m.winner ? (m.winner === id ? ' win' : ' lose') : '';
+      return `<div class="p${st}">${av(id)}<span>${esc(name(id))}</span></div>`;
+    };
+    const box = m => {
+      let meta = m.status === 'bye' ? 'Free pass' : m.status === 'done' ? (m.referee ? 'Ref: ' + esc(name(m.referee)) : 'Finished') : m.status === 'disputed' ? '<span class="badge b-disputed">Flagged</span>' : m.referee ? 'Ref: ' + esc(name(m.referee)) : m.status === 'open' ? '<span class="badge b-open">Referee needed</span>' : 'Waiting';
+      let a = '';
+      if (user && m.status === 'open' && !m.referee && !inDuel(m)) a = `<button class="small" data-join="${m.id}" data-as="referee">Referee</button>`;
+      if (inDuel(m) && m.status === 'ready') { const v = myVote(m); a = [m.duelist_a, m.duelist_b].map(id => `<button class="small ${v && v.winner === id ? 'gold' : ''}" data-vote="${m.id}" data-w="${id}">${esc(name(id))} won</button>`).join(''); }
+      if (user && m.status === 'open' && m.referee === user.id) a = `<button class="ghost small" data-leave="${m.id}">Stop refereeing</button>`;
+      return `<div class="m ${m.status === 'ready' ? 'ready' : ''}${m.status === 'disputed' ? ' flag' : ''}${inDuel(m) ? ' minem' : ''}">${pl(m, m.duelist_a, m.duelist_b, m.slot * 2)}${m.status === 'bye' ? '' : pl(m, m.duelist_b, m.duelist_a, m.slot * 2 + 1)}<div class="meta">${meta}${a}</div></div>`;
+    };
+    const champ = t.winner ? `<div class="champ"><img src="img/trophy.webp" alt="" width="64" height="64">${av(t.winner)}<div><div class="muted">Champion</div><b>${esc(name(t.winner))}</b></div></div>` : '';
+    body = champ + `<div class="bracket">${Array.from({ length: R }, (_, i) => `<div class="round"><h3>${roundName(i + 1, R)}</h3><div class="ms">${ms.filter(m => m.round === i + 1).sort((a, b) => a.slot - b.slot).map(box).join('')}</div></div>`).join('')}</div>`;
+  }
+  return `<section><h2>Tournaments</h2><div class="tlist">${cards}</div><h2>${esc(t.name)}</h2>${body}</section>`;
+}
+
+function vAdmin() {
+  if (!isAdmin()) return `<div class="empty">Admins only.</div>`;
+  const flagged = D.duels.filter(d => d.status === 'disputed');
+  const fl = flagged.map(d => `<article class="duel flag">${duelCard(d).replace(/^<article[^>]*>|<\/article>$/g, '')}
+      <div class="panel" style="margin-top:12px;padding:12px"><b>What they reported</b>${D.reports.filter(r => r.duel_id === d.id).map(r => `<div class="ref" style="margin-top:6px">${av(r.reporter)}${esc(name(r.reporter))}${r.reporter === d.referee ? ' (referee)' : ''}: <b class="gold-t">${esc(name(r.winner))}</b></div>`).join('')}
+      <label class="f" style="margin-top:10px">Note for the players (optional)<input id="note${d.id}" maxlength="300" placeholder="e.g. checked the recording"></label>
+      <div class="acts">${[d.duelist_a, d.duelist_b].map(id => `<button class="gold small" data-resolve="${d.id}" data-w="${id}">${esc(name(id))} won</button>`).join('')}</div></div></article>`).join('');
+  const sign = D.tournaments.filter(t => t.status !== 'finished');
+  const admins = D.profiles.slice().sort((a, b) => b.is_admin - a.is_admin || a.name.localeCompare(b.name));
+  return `<div class="grid"><div>
+    <section><h2>Flagged duels<small>${flagged.length}</small></h2>${flagged.length ? `<div class="cards">${fl}</div>` : emptyBox('e-admin', 'Nothing to look into.')}</section>
+    <section><h2>Tournaments</h2>${sign.length ? `<div class="cards">${sign.map(t => { const n = D.entries.filter(e => e.tournament_id === t.id).length; return `<div class="duel"><div class="dh"><b style="color:var(--ink);font-size:18px">${esc(t.name)}</b><span>${n} signed up</span>${t.starts_at ? `<span>${when(t.starts_at)}</span>` : ''}</div><div class="acts">${t.status === 'signup' ? `<button class="gold small" data-tstart="${t.id}" ${n < 2 ? 'disabled' : ''}>Close sign-up and draw bracket</button>` : '<span class="badge b-ready">Running</span>'}<button class="red small" data-tdel="${t.id}">Delete</button></div></div>`; }).join('')}</div>` : '<div class="empty">No open tournaments.</div>'}</section>
+    <section><h2>Admins</h2><div class="panel"><div class="scroll"><table><tbody>${admins.map(p => `<tr><td><div class="who" style="font-size:16px">${av(p.id)}${esc(p.name)}</div></td><td class="n"><button class="small ${p.is_admin ? 'red' : ''}" data-admin="${p.id}" data-on="${!p.is_admin}" ${user && p.id === user.id ? 'disabled' : ''}>${p.is_admin ? 'Remove admin' : 'Make admin'}</button></td></tr>`).join('')}</tbody></table></div></div></section>
+  </div><aside><form class="panel" id="newT"><h2 style="font-size:20px;margin:0">New tournament</h2>
+    <label class="f">Name<input id="tName" maxlength="60" required placeholder="e.g. Winter Duelling Cup"></label>
+    <label class="f">Starts (optional)<input type="datetime-local" id="tWhen"></label>
+    <button class="gold">Open sign-up</button><p class="muted" style="margin:0;font-size:15px">Duellists sign up themselves. When you draw the bracket, sign-up closes and a knock-out schedule is made for the number of entries.</p></form></aside></div>`;
+}
+
+// ---------- render and events ----------
+function render() {
+  renderMe();
+  const adm = isAdmin(), nf = D.duels.filter(d => d.status === 'disputed').length;
+  $('[data-v=admin]').hidden = !adm; $('#flags').hidden = !adm || !nf; $('#flags').textContent = nf;
+  if (view === 'admin' && !adm) view = 'duels';
+  document.querySelectorAll('nav [data-v]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === view));
+  main.innerHTML = { duels: vDuels, players: vPlayers, tournaments: vTournaments, admin: vAdmin }[view]();
+}
+document.querySelectorAll('nav [data-v]').forEach(b => b.onclick = () => { view = b.dataset.v; history.replaceState(null, '', '#' + view); render(); });
+main.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const x = b.dataset;
+  if ('login' in x) login();
+  else if (x.join) rpc('join_duel', { p_id: +x.join, p_as: x.as }, x.as === 'referee' ? 'You are the referee.' : 'You joined the duel.');
+  else if (x.vote) rpc('report_result', { p_id: +x.vote, p_winner: x.w }, r => r === 'done' ? 'All three agree. Result saved!' : r === 'disputed' ? 'The results do not match. An admin will check it.' : 'Thanks! Waiting for the others.');
+  else if (x.leave) rpc('leave_duel', { p_id: +x.leave }, 'You left the duel.');
+  else if (x.cancel) { if (confirmTwice(b)) rpc('cancel_duel', { p_id: +x.cancel }, 'Duel cancelled.'); }
+  else if (x.pf) { pFilter = x.pf; render(); }
+  else if (x.t) { tSel = +x.t; render(); }
+  else if (x.tjoin) rpc('join_tournament', { p_id: +x.tjoin }, 'You are signed up. Good luck!');
+  else if (x.tleave) rpc('leave_tournament', { p_id: +x.tleave }, 'You withdrew.');
+  else if (x.resolve) rpc('admin_resolve', { p_id: +x.resolve, p_winner: x.w, p_note: ($('#note' + x.resolve)?.value || '') }, 'Decision saved.');
+  else if (x.tstart) { if (confirmTwice(b)) rpc('admin_start_tournament', { p_id: +x.tstart }, 'Bracket drawn!'); }
+  else if (x.tdel) { if (confirmTwice(b)) rpc('admin_delete_tournament', { p_id: +x.tdel }, 'Tournament deleted.'); }
+  else if (x.admin) rpc('admin_set_admin', { p_user: x.admin, p_on: x.on === 'true' }, 'Saved.');
+});
+function confirmTwice(b) { if (b.dataset.sure) return true; b.dataset.sure = 1; const t = b.textContent; b.textContent = 'Click again to confirm'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = t; } }, 4000); return false; }
+main.addEventListener('change', e => { if (e.target.id === 'rDuel' || e.target.id === 'rRef') rpc('set_roles', { p_duelist: $('#rDuel').checked, p_referee: $('#rRef').checked }, 'Saved.'); });
+main.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'newDuel') { const w = $('#dWhen').value; rpc('create_duel', { p_as: e.target.as.value, p_when: w ? new Date(w).toISOString() : null, p_note: $('#dNote').value }, 'Duel posted.'); }
+  if (e.target.id === 'newT') { const w = $('#tWhen').value; rpc('admin_create_tournament', { p_name: $('#tName').value, p_when: w ? new Date(w).toISOString() : null }, 'Sign-up is open.'); }
+});
+
+// ---------- start ----------
+async function start() {
+  if (!sb) {
+    if (!C.SUPABASE_URL || !C.SUPABASE_KEY) { main.innerHTML = `<div class="panel setup"><h2>Almost there</h2><p>This site is not connected to its database yet. Open <code>index.html</code>, fill in <code>SUPABASE_URL</code> and <code>SUPABASE_KEY</code> near the top, and upload it again.</p></div>`; renderMe(); $('#login').disabled = true; return; }
+    sb = supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY);
+  }
+  const { data } = await sb.auth.getSession(); user = data.session?.user || null;
+  if (user) await sb.rpc('sync_profile');
+  sb.auth.onAuthStateChange(async (ev, s) => { const was = user?.id; user = s?.user || null; if (user && user.id !== was) { await sb.rpc('sync_profile'); await load(); } else if (!user && was) render(); });
+  await load();
+  setInterval(() => { if (!document.hidden && !busy && !main.contains(document.activeElement)) load(); }, 20000);
+}
+start();
+}
+</script>
+</body>
+</html>
