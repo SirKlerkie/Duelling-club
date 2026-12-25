@@ -193,6 +193,10 @@ iframe.cmedia{display:block}
 .hpick label:has(input:checked){border-color:var(--hc,var(--gold));box-shadow:0 0 0 2px var(--hc,var(--gold));background:color-mix(in srgb,var(--hc,#f0c060) 18%,#0e0d22)}
 .hpick label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 .hpick .none{grid-column:1/-1;justify-content:center}.hpick .none small{display:block;font-weight:400;color:var(--dim);font-size:13px;text-align:center}
+.badge.noref{background:#2d4a5a;color:#d4f0ff}
+.vsbig{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
+.vsbig>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.vsbig b{font:800 40px Cinzel,serif;color:var(--gold)}.vsbig .av{width:48px;height:48px}
+.vsbig span{width:100%;color:var(--dim);font-size:14px}.vsmid{font:700 16px Cinzel,serif;color:var(--dim);display:block!important}.vsmid small{font:500 13px "Alegreya Sans",sans-serif}
 .setup{max-width:720px}.setup code{background:#0e0d22;padding:2px 6px;border-radius:5px}
 </style>
 
@@ -202,7 +206,7 @@ iframe.cmedia{display:block}
 const C = window.CONFIG, $ = s => document.querySelector(s), main = $('#main');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let sb = window.TEST_CLIENT || null, user = null, D = { profiles: [], board: [], duels: [], tournaments: [], entries: [], reports: [], preps: [], members: [], clips: [], likes: [], rv: [] };
-let view = (location.hash || '#duels').slice(1), pid = null, phist = null, lbPeriod = 'all', lbSort = 'wins', season = null, discord = null, admQ = '', tSel = null, pFilter = 'all', busy = false, repDuel = '', lbMode = 1, clipSort = 'new';
+let view = (location.hash || '#duels').slice(1), pid = null, phist = null, ph2h = null, lbPeriod = 'all', lbSort = 'wins', season = null, discord = null, admQ = '', tSel = null, pFilter = 'all', busy = false, repDuel = '', lbMode = 1, clipSort = 'new';
 
 // ---------- helpers ----------
 const P = id => D.profiles.find(p => p.id === id);
@@ -223,6 +227,8 @@ const inDuel = d => !!user && ([d.duelist_a, d.duelist_b, d.referee].includes(us
 const canReport = d => !!user && [d.duelist_a, d.duelist_b, d.referee].includes(user.id);
 const winLabel = (d, id) => sz(d) > 1 ? `Team ${id === d.duelist_a ? 'A' : 'B'} (${name(id)})` : name(id);
 const fmt = d => `${sz(d)}v${sz(d)}`;
+const noRef = d => !d.referee && d.no_ref_a && d.no_ref_b;
+const myNoRef = d => user && (d.duelist_a === user.id ? d.no_ref_a : d.duelist_b === user.id ? d.no_ref_b : null);
 const canRate = d => !!user && d.status === 'done' && d.referee && d.referee !== user.id && inDuel(d) && Date.now() - new Date(d.finished_at) < 14 * 864e5;
 const myRate = d => D.rv.find(v => v.duel_id === d.id);
 const myVote = d => D.reports.find(r => r.duel_id === d.id && r.reporter === user?.id);
@@ -283,25 +289,32 @@ function duelCard(d, compact) {
   const team = sz(d) > 1;
   if (user && ['open', 'waiting'].includes(d.status) && !inDuel(d)) {
     if (team) { for (const t of ['a', 'b']) if (members(d, t).length < sz(d)) acts += `<button class="gold small" data-join="${d.id}" data-as="duelist" data-team="${t}">Join team ${t.toUpperCase()}</button>`; }
-    else if (!d.tournament_id && (!d.duelist_a || !d.duelist_b)) acts += `<button class="gold small" data-join="${d.id}" data-as="duelist">Join as duellist</button>`;
+    else if (!d.tournament_id && (!d.duelist_a || !d.duelist_b)) {
+      const offer = d.duelist_a ? d.no_ref_a : d.no_ref_b;
+      acts += offer && !d.referee ? `<button class="gold small" data-join="${d.id}" data-as="duelist" data-noref="1">Join without referee</button><button class="small" data-join="${d.id}" data-as="duelist">Join, I want a referee</button>`
+        : `<button class="gold small" data-join="${d.id}" data-as="duelist">Join as duellist</button>`; }
     if (!d.referee) acts += `<button class="small" data-join="${d.id}" data-as="referee">Referee this duel</button>`;
   }
+  const mnr = myNoRef(d);
+  if (mnr !== null && !d.referee && ['open', 'waiting', 'ready'].includes(d.status) && !myVote(d)) acts += mnr
+    ? `<button class="ghost small" data-noref-set="${d.id}" data-on="false">I want a referee after all</button>`
+    : `<button class="small" data-noref-set="${d.id}" data-on="true">OK to duel without referee</button>`;
   if (canReport(d) && d.status === 'ready') {
     const v = myVote(d);
-    acts += `<div style="width:100%" class="muted">${v ? `You said <b class="gold-t">${esc(winLabel(d, v.winner))}</b> won. Waiting for the others, you can still change it.` : team ? 'After the duel: which team won? The referee and both captains report.' : 'After the duel: who won?'}</div>`
+    acts += `<div style="width:100%" class="muted">${v ? `You said <b class="gold-t">${esc(winLabel(d, v.winner))}</b> won. Waiting for the others, you can still change it.` : team ? `After the duel: which team won? ${d.referee ? 'The referee and both captains' : 'Both captains'} report.` : d.referee ? 'After the duel: who won?' : 'After the duel: who won? Both duellists report; the same answer counts.'}</div>`
       + [d.duelist_a, d.duelist_b].map(id => `<button class="${v && v.winner === id ? 'gold' : ''} small" data-vote="${d.id}" data-w="${id}">${esc(winLabel(d, id))} won</button>`).join('');
-  } else if (inDuel(d) && d.status === 'ready') acts += `<div style="width:100%" class="muted">After the duel, the referee and both captains report which team won.</div>`;
+  } else if (inDuel(d) && d.status === 'ready') acts += `<div style="width:100%" class="muted">After the duel, ${d.referee ? 'the referee and both captains report' : 'both captains report'} which team won.</div>`;
   if (inDuel(d) && ['open', 'waiting', 'ready'].includes(d.status) && !myVote(d) && !(d.tournament_id && d.referee !== user.id)) acts += `<button class="ghost small" data-leave="${d.id}">Leave</button>`;
   if (user && !d.tournament_id && ['open', 'ready'].includes(d.status) && (d.created_by === user.id || isAdmin())) acts += `<button class="red small" data-cancel="${d.id}">Cancel duel</button>`;
   if (isAdmin() && !d.tournament_id && d.status === 'done' && d.duelist_a && d.duelist_b) { const other = d.winner === d.duelist_a ? d.duelist_b : d.duelist_a; acts += `<button class="small" data-fix="${d.id}" data-w="${other}">Admin: ${esc(winLabel(d, other))} won</button><button class="red small" data-void="${d.id}">Admin: void</button>`; }
   if (canRate(d)) { const v = myRate(d); acts += `<span class="rate"><span class="muted">Referee ${esc(name(d.referee))}:</span><button class="small ${v && v.up ? 'gold' : ''}" data-rate="${d.id}" data-up="${v && v.up ? '' : 'true'}" aria-pressed="${!!(v && v.up)}" title="Good referee">👍</button><button class="small ${v && !v.up ? 'red' : ''}" data-rate="${d.id}" data-up="${v && !v.up ? '' : 'false'}" aria-pressed="${!!(v && !v.up)}" title="Bad referee">👎</button></span>`; }
   if (inDuel(d) && ['ready', 'disputed', 'done'].includes(d.status)) acts += `<button class="ghost small" data-rep="${d.id}">Report a problem</button>`;
-  const flag = d.status === 'disputed' ? `<p class="muted" style="margin:10px 0 0">The three results do not match. An admin will look into who won.</p>` : '';
+  const flag = d.status === 'disputed' ? `<p class="muted" style="margin:10px 0 0">The reported results do not match. An admin will look into who won.</p>` : '';
   const res = d.status === 'done' && d.resolved_by ? `<p class="muted" style="margin:10px 0 0">Decided by ${esc(name(d.resolved_by))}${d.resolved_note ? ': ' + esc(d.resolved_note) : ''}</p>` : '';
   return `<article class="duel${inDuel(d) ? ' mine' : ''}${d.status === 'disputed' ? ' flag' : ''}">
-    <div class="dh"><span class="badge b-${d.status}">${lbl}</span>${t ? '' : `<span class="badge fmt">${fmt(d)}</span>`}${t ? `<span>${esc(t.name)}, round ${d.round}</span>` : ''}${d.scheduled_at ? `<span>${when(d.scheduled_at)}</span>` : ''}${d.note ? `<span class="note">${esc(d.note)}</span>` : ''}</div>
+    <div class="dh"><span class="badge b-${d.status}">${lbl}</span>${t ? '' : `<span class="badge fmt">${fmt(d)}</span>`}${d.status === 'done' && d.rated === false ? '<span class="badge" title="These two already had 2 rated duels in 24 hours or 5 in a week. The win counts, the rating does not change.">Not rated</span>' : ''}${t ? `<span>${esc(t.name)}, round ${d.round}</span>` : ''}${d.scheduled_at ? `<span>${when(d.scheduled_at)}</span>` : ''}${d.note ? `<span class="note">${esc(d.note)}</span>` : ''}</div>
     ${team ? teamsBlock(d) : `<div class="vs">${side(d.duelist_a, '')}<span class="vsx">vs</span>${side(d.duelist_b, ' r')}</div>`}
-    <div class="ref">Referee: ${d.referee ? `${av(d.referee)}<b>${plink(d.referee, esc(name(d.referee)))}</b>` : '<span class="slot">needed</span>'}</div>
+    <div class="ref">Referee: ${d.referee ? `${av(d.referee)}<b>${plink(d.referee, esc(name(d.referee)))}</b>` : noRef(d) ? '<span class="badge noref">Not needed, both duellists agreed</span>' : (d.no_ref_a || d.no_ref_b) ? `<span class="slot">needed, unless both duellists agree to go without</span> <span class="muted">(${esc(name(d.no_ref_a ? d.duelist_a : d.duelist_b))} is OK without)</span>` : '<span class="slot">needed</span>'}</div>
     ${flag}${res}${acts ? `<div class="acts">${acts}</div>` : ''}
   </article>`;
 }
@@ -316,10 +329,11 @@ function vDuels() {
       <h2 style="font-size:20px;margin:0">Start a duel</h2>
       <div class="seg" role="radiogroup" aria-label="I join as"><label><input type="radio" name="as" value="duelist" checked> Duellist</label><label><input type="radio" name="as" value="referee"> Referee</label></div>
       <div class="f" style="display:grid;gap:4px;font-size:15px;color:var(--dim)">Format<div class="seg" role="radiogroup" aria-label="Format"><label><input type="radio" name="size" value="1" checked> 1v1</label><label><input type="radio" name="size" value="2"> 2v2</label><label><input type="radio" name="size" value="5"> 5v5</label></div></div>
+      <div class="f" style="display:grid;gap:4px;font-size:15px;color:var(--dim)">Referee<div class="seg" role="radiogroup" aria-label="Referee"><label><input type="radio" name="ref" value="yes" checked> With referee</label><label><input type="radio" name="ref" value="no"> Without</label></div><span style="font-size:14px">Without a referee, your opponent must agree too. Both of you then report the result.</span></div>
       <label class="f">When (optional, your own time)<input type="datetime-local" id="dWhen"></label>
       <label class="f">Where or what (optional)<input id="dNote" maxlength="200" placeholder="e.g. Duelling Club stage, wands only"></label>
       <button class="gold">Post duel</button>
-      <p class="muted" style="margin:0;font-size:15px">Others can join as opponent, teammate or referee. When the duel is over, all three of you report who won.</p>
+      <p class="muted" style="margin:0;font-size:15px">Others can join as opponent, teammate or referee. When the duel is over, the duellists (and the referee, if there is one) report who won.</p>
     </form>` : `<div class="panel"><h2 style="font-size:20px">How it works</h2><img class="how" src="img/how.webp" alt="Post a duel, duel with a referee, all three report the winner"><p class="muted">Post a duel, or join one as duellist or referee. Afterwards all three report the winner. If the results don't match, the duel is flagged for an admin.</p>${needLogin}</div>`;
   const toRate = D.duels.filter(d => canRate(d) && !myRate(d)).slice(0, 5);
   return `<div class="grid"><div>
@@ -417,7 +431,20 @@ function vClips() {
     ${list.length ? `<div class="clips">${list.map(card).join('')}</div>` : emptyBox('e-clips', 'No clips yet. Share the first one!')}</section></div><aside>${form}</aside></div>`;
 }
 
-async function openPlayer(id) { pid = id; phist = null; go('player/' + id); const r = await sb.rpc('player_history', { p_user: id }); phist = r.error ? [] : (r.data || []); if (view === 'player/' + id) render(); }
+async function openPlayer(id) { pid = id; phist = null; ph2h = null; go('player/' + id);
+  const [r, h] = await Promise.all([sb.rpc('player_history', { p_user: id }), user && user.id !== id ? sb.rpc('head_to_head', { p_a: user.id, p_b: id }) : Promise.resolve({ data: null })]);
+  phist = r.error ? [] : (r.data || []); ph2h = h.error ? null : h.data; if (view === 'player/' + id) render(); }
+function vsBlock(p) {
+  if (!ph2h) return `<section><h2>You vs ${esc(name(p.id))}</h2><p class="muted">Loading…</p></section>`;
+  const h = ph2h, n = k => Number(h[k] || 0), w = n('a_wins'), l = n('b_wins'), tw = n('a_team_wins'), tl = n('b_team_wins');
+  const lead = w + tw > l + tl ? 'You lead' : w + tw < l + tl ? `${esc(name(p.id))} leads` : (w + l + tw + tl ? 'All square' : 'You have not duelled each other yet');
+  const rec = h.recent.map(d => { const res = d.status !== 'done' ? `<span class="badge b-${d.status}">${d.status === 'disputed' ? 'Flagged' : 'Planned'}</span>` : d.ta === d.tb ? `<span class="badge">${(d.winner === d.duelist_a ? 'a' : 'b') === d.ta ? 'Won together' : 'Lost together'}</span>` : (d.winner === d.duelist_a ? 'a' : 'b') === d.ta ? '<span class="badge b-ready">You won</span>' : '<span class="badge b-disputed">You lost</span>';
+    return `<div class="hrow2">${res}<span class="badge fmt">${d.size}v${d.size}</span>${d.rated === false ? '<span class="badge">Not rated</span>' : ''}<span class="muted">${d.referee ? 'Referee ' + esc(name(d.referee)) : 'No referee'} · ${when(d.at)}</span></div>`; }).join('');
+  return `<section><h2>You vs ${esc(name(p.id))}</h2><div class="panel vs2">
+    <div class="vsbig"><div>${av(user.id)}<b>${w}</b><span>You</span></div><div class="vsmid">1v1<br><small>${lead}</small></div><div><b>${l}</b>${av(p.id)}<span>${esc(name(p.id))}</span></div></div>
+    <div class="stats">${tw + tl ? `<div class="stat"><b>${tw}–${tl}</b><span>Team duels against</span></div>` : ''}${n('together_won') + n('together_lost') ? `<div class="stat"><b>${n('together_won')}–${n('together_lost')}</b><span>As teammates</span></div>` : ''}<div class="stat"><b>${n('a_refereed_b')}</b><span>You refereed them</span></div><div class="stat"><b>${n('b_refereed_a')}</b><span>They refereed you</span></div></div>
+    ${rec ? `<h3 style="font-size:16px;margin:14px 0 6px">Your duels together</h3><div class="hist">${rec}</div>` : ''}</div></section>`;
+}
 function vPlayer() {
   const p = P(pid), b = D.board.find(x => x.id === pid);
   if (!p) return `<div class="empty">Player not found.</div>`;
@@ -441,7 +468,8 @@ function vPlayer() {
   return `<div class="grid"><div>
     <section class="panel profile"><div class="phead">${av(pid).replace('class="av"', 'class="av big"')}<div style="flex:1"><h2 style="margin:0">${esc(name(pid))}</h2><div class="muted">${p.char_name ? 'Discord: ' + esc(p.name) + ' · ' : ''}${houseTag(p.house)} ${p.is_admin ? '<span class="badge b-done">Admin</span>' : ''}${p.is_banned ? '<span class="badge b-disputed">Blocked</span>' : ''}</div></div>${p.house ? `<img class="pcrest" src="${crest(p.house)}" alt="${p.house}">` : ''}</div>
       <div class="stats">${st(1, '1v1')}${st(2, '2v2')}${st(5, '5v5')}<div class="stat"><b>${p.elo ?? 1000}</b><span>Rating</span></div><div class="stat"><b>${b ? b.refereed : 0}</b><span>Refereed</span></div><div class="stat"><b style="font-size:18px">👍 ${b ? b.ref_up || 0 : 0} 👎 ${b ? b.ref_down || 0 : 0}</b><span>As referee</span></div><div class="stat"><b>${b && b.titles ? '🏆 ' + b.titles : '0'}</b><span>Titles</span></div></div></section>
-    ${rivals.length ? `<section><h2>Head to head</h2><div class="panel">${rivals.map(([o, [w, l]]) => `<div class="hrow2">${av(o)}${plink(o, esc(name(o)))}<b class="${w > l ? 'gold-t' : ''}">${w}–${l}</b></div>`).join('')}</div></section>` : ''}
+    ${user && !own ? vsBlock(p) : ''}
+    ${rivals.length ? `<section><h2>Most played against</h2><div class="panel">${rivals.map(([o, [w, l]]) => `<div class="hrow2">${av(o)}${plink(o, esc(name(o)))}<b class="${w > l ? 'gold-t' : ''}">${w}–${l}</b></div>`).join('')}</div></section>` : ''}
     <section><h2>Recent duels</h2>${hist}</section>
     ${clips.length ? `<section><h2>Clips</h2><div class="cards">${clips.map(c => `<a class="duel" style="display:block;color:inherit;text-decoration:none" href="#clips" data-goclips>🎬 ${esc(c.title)}</a>`).join('')}</div></section>` : ''}
   </div><aside>${form}</aside></div>`;
@@ -479,10 +507,10 @@ function vRules() {
         <li><b>Log in with Discord.</b> No password needed.</li>
         <li><b>Create your profile:</b> enter your in-game name and choose your house. Everyone on the site goes by their in-game name, to keep the roleplay alive. Each name can only be used once.</li>
         <li><b>Pick your roles</b> on the Leaderboard tab: <i>I want to duel</i>, <i>I can referee</i>, or both.</li>
-        <li><b>Start or join a duel.</b> Choose <b>1v1</b>, <b>2v2</b> or <b>5v5</b>. Every duel needs one referee. In a team duel you join team A or team B; the first player in a team is its captain. You can add a time and a place.</li>
-        <li><b>Duel in the game</b> at the agreed time and place. The referee watches and keeps it fair.</li>
-        <li><b>Report the winner.</b> After the duel, both duellists and the referee click who won. In a team duel, the two captains and the referee report. Nobody can see the others' answers until all three are in, and you can change yours until then.</li>
-        <li><b>Same answer from all three?</b> The result counts and goes on the leaderboard. <b>Different answers?</b> The duel is flagged and an admin decides.</li>
+        <li><b>Start or join a duel.</b> Choose <b>1v1</b>, <b>2v2</b> or <b>5v5</b>. Every duel needs a referee, unless both duellists (or both captains) agree to duel without one. In a team duel you join team A or team B; the first player in a team is its captain. You can add a time and a place.</li>
+        <li><b>Duel in the game</b> at the agreed time and place. The referee, if there is one, watches and keeps it fair.</li>
+        <li><b>Report the winner.</b> After the duel, both duellists and the referee click who won. In a team duel, the two captains and the referee report. Without a referee, only the two duellists (or captains) report. Nobody can see the others' answers until everyone is in, and you can change yours until then.</li>
+        <li><b>Same answer from everyone?</b> The result counts and goes on the leaderboard. <b>Different answers?</b> The duel is flagged and an admin decides.</li>
       </ol>
     </section>
     <section><h2>The leaderboard</h2>
@@ -491,6 +519,7 @@ function vRules() {
     <section><h2>Rating and seasons</h2>
       <ul>
         <li><b>Rating</b> (1v1 only) starts at 1000. Beat a stronger duellist and you gain more; lose to a weaker one and you drop more. Sort the leaderboard <i>By rating</i> to see it.</li>
+        <li><b>Rating limit:</b> only your first 2 duels against the same opponent in 24 hours, and the first 5 in a week, change your rating. You may duel each other more often; those duels still count as wins and losses, but are marked <i>Not rated</i>.</li>
         <li><b>This month</b> on the leaderboard shows only duels from the current month, so everyone gets a fresh start every month.</li>
       </ul>
     </section>
@@ -592,7 +621,7 @@ main.addEventListener('click', e => {
   if ('login' in x) login();
   else if (x.rep) { repDuel = x.rep; go('rules'); setTimeout(() => { const f = $('#report'); f && f.scrollIntoView({ behavior: 'smooth' }); $('#repWhy')?.focus(); }, 50); }
   else if (x.close) rpc('admin_close_report', { p_id: +x.close, p_note: $('#rnote' + x.close)?.value || '' }, 'Report marked as handled.');
-  else if (x.join) rpc('join_duel', { p_id: +x.join, p_as: x.as, p_team: x.team || null }, x.as === 'referee' ? 'You are the referee.' : x.team ? `You joined team ${x.team.toUpperCase()}.` : 'You joined the duel.');
+  else if (x.join) rpc('join_duel', { p_id: +x.join, p_as: x.as, p_team: x.team || null, p_no_ref: !!x.noref }, x.as === 'referee' ? 'You are the referee.' : x.team ? `You joined team ${x.team.toUpperCase()}.` : 'You joined the duel.');
   else if (x.vote) rpc('report_result', { p_id: +x.vote, p_winner: x.w }, r => r === 'done' ? 'All three agree. Result saved!' : r === 'disputed' ? 'The results do not match. An admin will check it.' : 'Thanks! Waiting for the others.');
   else if (x.leave) rpc('leave_duel', { p_id: +x.leave }, 'You left the duel.');
   else if (x.cancel) { if (confirmTwice(b)) rpc('cancel_duel', { p_id: +x.cancel }, 'Duel cancelled.'); }
@@ -603,6 +632,7 @@ main.addEventListener('click', e => {
   else if (x.play) { const c = D.clips.find(k => k.id === +x.play), em = c && clipEmbed(c.url); if (em?.src) { const f = document.createElement('iframe'); f.src = em.src; f.className = 'cmedia'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = c.title; b.replaceWith(f); } }
   else if (x.lb) { lbMode = x.lb === 'ref' ? 'ref' : +x.lb; render(); }
   else if (x.lbs) { lbSort = x.lbs; render(); }
+  else if (x.norefSet) rpc('set_no_ref', { p_id: +x.norefSet, p_on: x.on === 'true' }, x.on === 'true' ? 'You are OK to duel without a referee.' : 'A referee is needed again.');
   else if (x.rate) rpc('rate_referee', { p_duel: +x.rate, p_up: x.up === '' ? null : x.up === 'true' }, x.up === '' ? 'Vote removed.' : 'Thanks for rating the referee!');
   else if (x.lbp) { lbPeriod = x.lbp; if (lbPeriod === 'month') { const d = new Date(); sb.rpc('leaderboard_since', { p_from: new Date(d.getFullYear(), d.getMonth(), 1).toISOString() }).then(r => { season = r.error ? [] : r.data; render(); }); } render(); }
   else if (x.fix) { if (confirmTwice(b)) rpc('admin_resolve', { p_id: +x.fix, p_winner: x.w, p_note: 'Result corrected by an admin' }, 'Result changed.'); }
@@ -633,7 +663,7 @@ main.addEventListener('input', e => { if (e.target.id === 'admQ') { admQ = e.tar
 main.addEventListener('change', e => { if (e.target.id === 'rDuel' || e.target.id === 'rRef') rpc('set_roles', { p_duelist: $('#rDuel').checked, p_referee: $('#rRef').checked }, 'Saved.'); });
 main.addEventListener('submit', e => {
   e.preventDefault();
-  if (e.target.id === 'newDuel') { const w = $('#dWhen').value; rpc('create_duel', { p_size: +e.target.size.value, p_as: e.target.as.value, p_when: w ? new Date(w).toISOString() : null, p_note: $('#dNote').value }, 'Duel posted.'); }
+  if (e.target.id === 'newDuel') { const w = $('#dWhen').value; rpc('create_duel', { p_no_ref: e.target.ref.value === 'no', p_size: +e.target.size.value, p_as: e.target.as.value, p_when: w ? new Date(w).toISOString() : null, p_note: $('#dNote').value }, 'Duel posted.'); }
   if (e.target.id === 'repForm') { const w = $('#repWho').value, du = $('#repDuel').value; rpc('report_player', { p_accused: w || null, p_duel: du ? +du : null, p_reason: $('#repWhy').value }, 'Report sent. An admin will look at it.').then(() => { repDuel = ''; }); }
   if (e.target.id === 'clipForm') rpc('post_clip', { p_url: $('#cUrl').value, p_title: $('#cTitle').value, p_duel: $('#cDuel').value ? +$('#cDuel').value : null }, 'Clip shared!');
   if (e.target.id === 'setupForm') rpc('set_character', { p_name: $('#suName').value, p_house: (e.target.suHouse.value || 'none') === 'none' ? '' : e.target.suHouse.value }, 'Welcome to the Duelling Club!');
