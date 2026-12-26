@@ -76,6 +76,7 @@ func _run() -> void:
 	await create_timer(0.3).timeout
 	await _shot("2c_pause")
 	print("paused: ", d.state.time == stopped and not d.running)
+	await _sound_settings(d)
 	d._resume()
 	d.state.cast(1, load("res://balance/spells/ice.tres"), 0.5)
 	await create_timer(0.15).timeout
@@ -223,3 +224,25 @@ func _reached(p: Node, step: int) -> bool:
 			return true
 		await process_frame
 	return false
+
+
+## Opens the sound settings from the pause menu and drags the first slider with a finger.
+func _sound_settings(d: Node) -> void:
+	var progress: GDScript = load("res://scripts/progress.gd")
+	for b: Button in d.find_children("*", "Button", true, false):
+		if b.text == "SOUND":
+			b.pressed.emit()
+	await create_timer(0.2).timeout
+	var bar: Control = d.find_children("*", "VolumeBar", true, false)[0]
+	var r := bar.get_global_rect()
+	progress.sound = false
+	await _finger([r.position + Vector2(r.size.x * 0.9, 36), r.position + Vector2(r.size.x * 0.6, 36), r.position + Vector2(r.size.x * 0.3, 36)])
+	await create_timer(0.1).timeout
+	print("volume by finger: ", is_equal_approx(progress.volume[&"all"], 0.3) or is_equal_approx(progress.volume[&"all"], 0.25), ", sound on again: ", progress.sound)
+	await _shot("2d_sound")
+	for b: Button in d.find_children("*", "Button", true, false):
+		if b.text == "DONE":
+			b.pressed.emit()
+	await create_timer(0.1).timeout
+	print("sound panel closed, still paused: ", d.find_children("*", "VolumeBar", true, false).is_empty() and not d.running)
+	progress.volume = progress.VOLUME_START.duplicate()

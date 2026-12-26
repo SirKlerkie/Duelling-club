@@ -4,6 +4,9 @@ class_name Progress
 const PATH := "user://progress.json"
 static var beaten := 0
 static var sound := true
+## How loud, 0 to 1: everything, duels, buttons (see Sfx).
+const VOLUME_START := {&"all": 0.75, &"duel": 1.0, &"menu": 1.0}
+static var volume := VOLUME_START.duplicate()
 static var tutorial_seen := false
 static var loadout: Array[StringName] = SpellBook.START.duplicate()
 static var counts := {}           ## challenge counters (see Challenges)
@@ -25,6 +28,7 @@ static func load_file() -> void:
 	if d is Dictionary:
 		beaten = int(d.get("beaten", 0))
 		sound = bool(d.get("sound", true))
+		volume = _volumes(d.get("volume"))
 		tutorial_seen = bool(d.get("tutorial_seen", false))
 		ladder_losses = int(d.get("ladder_losses", 0))
 		counts = _numbers(d.get("counts"))
@@ -36,6 +40,15 @@ static func load_file() -> void:
 		daily_share = str(d.get("daily_share", ""))
 		daily_streak = int(d.get("daily_streak", 0))
 		daily_best = int(d.get("daily_best", 0))
+
+
+static func _volumes(saved: Variant) -> Dictionary:
+	var out := VOLUME_START.duplicate()
+	if saved is Dictionary:
+		for key: StringName in out:
+			if saved.get(String(key)) is float:
+				out[key] = clampf(saved[String(key)], 0.0, 1.0)
+	return out
 
 
 static func _numbers(saved: Variant) -> Dictionary:
@@ -82,7 +95,7 @@ static func save_file() -> void:
 		return
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"beaten": beaten, "sound": sound, "tutorial_seen": tutorial_seen,
+		f.store_string(JSON.stringify({"beaten": beaten, "sound": sound, "volume": volume, "tutorial_seen": tutorial_seen,
 				"loadout": loadout, "ladder_losses": ladder_losses, "counts": counts, "player_wins": player_wins, "daily_date": daily_date, "daily_score": daily_score, "daily_share": daily_share,
 				"daily_streak": daily_streak, "daily_best": daily_best}))
 
