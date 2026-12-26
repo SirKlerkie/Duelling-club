@@ -112,6 +112,7 @@ label.f{display:grid;gap:4px;font-size:15px;color:var(--dim)}
       <p>A small game for in between real duels. Draw a rune to cast a spell, and swipe to step out of the way.</p>
       <ul>
         <li><b>Spells:</b> choose four to take into a duel. There are sixteen, and you unlock the last three by winning.</li>
+        <li><b>Club members:</b> everyone who signs up on this site with Discord becomes an opponent, played by the computer.</li>
         <li><b>Ladder:</b> beat nine wizards, each with their own way of fighting.</li>
         <li><b>Daily duel:</b> everyone gets the same duel each day. Only your first try counts, and you can copy your score to share it on Discord.</li>
       </ul>
@@ -515,7 +516,7 @@ function vSetup() {
       <label class="f">Your in-game name<input id="suName" required minlength="2" maxlength="40" autocomplete="off" placeholder="Your character's name, exactly as in the game"></label>
       <div class="f">Your house${housePick('suHouse', '')}</div>
       <button class="gold">Create my profile</button>
-      <p class="muted" style="margin:0;font-size:15px">Logged in as ${esc(me().name)} on Discord. You can change your name or house later on your profile. Each in-game name can only be used once.</p>
+      <p class="muted" style="margin:0;font-size:15px">Logged in as ${esc(me().name)} on Discord. You can change your name or house later on your profile. Each in-game name can only be used once. Your in-game name also appears as an opponent in our Wizard Duels game.</p>
     </form></div>`;
 }
 
@@ -581,7 +582,7 @@ function vRules() {
       </ol>
     </section>
     <section id="privacy"><h2>Privacy</h2>
-      <p>When you log in, the site stores your Discord name and profile picture, the in-game name and house you choose, and what you do here: your duels, results, reports and clips. Your Discord name is only shown on your profile and to admins. Nothing is sold or shared. You can delete your account at any time on your profile page; your past results then stay, but under the name "Deleted wizard".</p>
+      <p>When you log in, the site stores your Discord name and profile picture, the in-game name and house you choose, and what you do here: your duels, results, reports and clips. Your Discord name is only shown on your profile and to admins. Your in-game name is also used to make you an opponent in the Wizard Duels game on this site, where a computer plays your wizard. Nothing is sold or shared. You can delete your account at any time on your profile page; your past results then stay, but under the name "Deleted wizard".</p>
       <p class="muted">Admins: ${admins}. The rules can change; check this page now and then.</p>
     </section>
   </div><aside id="report">${form}</aside></div>`;
@@ -642,12 +643,20 @@ function render() {
   const ban = me() && me().is_banned ? `<div class="nudge bad">Your account is blocked from the Duelling Club${me().ban_reason ? ': ' + esc(me().ban_reason) : ''}. Contact an admin if you think this is a mistake.</div>` : '';
   const setup = user && me() && !me().char_name && !me().is_banned && view !== 'rules';
   main.hidden = view === 'game'; $('#game').hidden = view !== 'game';
-  if (view === 'game') { main.innerHTML = ''; return; }
+  if (view === 'game') { main.innerHTML = ''; sendPlayers(); return; }
   stopGame();
   main.innerHTML = ban + (setup ? vSetup : view.startsWith('player/') ? vPlayer : { duels: vDuels, players: vPlayers, tournaments: vTournaments, clips: vClips, rules: vRules, admin: vAdmin }[view] || vDuels)();
 }
 // Wizard Duels: the game itself is a separate page in game/. It only loads after a tap on Play, and stops when you leave the tab.
 // On phones it fills the screen, and the phone's own back button closes the game instead of leaving the site.
+// Every registered member is an opponent in the game. The game asks for the list when it has started, and gets it again after each refresh.
+// It is open to visitors who are not logged in, so only send what the leaderboard already shows to everyone: no Discord name or picture.
+function sendPlayers() {
+  const w = $('#gstage iframe')?.contentWindow; if (!w) return;
+  const players = D.profiles.filter(p => p.char_name && !p.deleted && !p.is_banned).map(p => ({ id: p.id, name: p.char_name })).slice(0, 500);
+  w.postMessage({ type: 'wizard-duels-players', me: user?.id || '', players }, location.origin);
+}
+addEventListener('message', e => { if (e.origin === location.origin && e.source === $('#gstage iframe')?.contentWindow && e.data?.type === 'wizard-duels-ready') sendPlayers(); });
 function playGame() {
   if ($('#gstage iframe')) return;
   if (!('DecompressionStream' in window)) { toast('Your browser is too old for this game. Please update it.', true); return; }
