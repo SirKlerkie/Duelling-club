@@ -653,8 +653,9 @@ function render() {
 // It is open to visitors who are not logged in, so only send what the leaderboard already shows to everyone: no Discord name or picture.
 function sendPlayers() {
   const w = $('#gstage iframe')?.contentWindow; if (!w) return;
+  // link = the page in the challenge that players can paste in Discord after they beat a member.
   const players = D.profiles.filter(p => p.char_name && !p.deleted && !p.is_banned).map(p => ({ id: p.id, name: p.char_name })).slice(0, 500);
-  w.postMessage({ type: 'wizard-duels-players', me: user?.id || '', players }, location.origin);
+  w.postMessage({ type: 'wizard-duels-players', me: user?.id || '', players, link: 'https://sirklerkie.github.io/Duelling-club/#duels' }, location.origin);
 }
 addEventListener('message', e => { if (e.origin === location.origin && e.source === $('#gstage iframe')?.contentWindow && e.data?.type === 'wizard-duels-ready') sendPlayers(); });
 function playGame() {
