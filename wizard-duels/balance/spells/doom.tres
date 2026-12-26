@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"doom"
+display_name = "Doom"
+description = "Curse. Slow and huge. No shield stops it."
+rune = &"star"
+kind = 4
+color = Color(0.3, 1, 0.35, 1)
+cost = 90.0
+damage = 48.0
+travel_time = 1.5
+unblockable = true
+challenge = &"ladder"
+goal = 9

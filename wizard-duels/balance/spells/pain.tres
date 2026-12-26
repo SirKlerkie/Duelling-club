@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pain"
+display_name = "Agony"
+description = "Curse. Strong pain over time."
+rune = &"fish"
+kind = 4
+color = Color(0.4, 1, 0.45, 1)
+cost = 50.0
+damage = 4.0
+travel_time = 0.9
+burn_damage = 20.0
+burn_time = 4.0
+challenge = &"ladder"
+goal = 3

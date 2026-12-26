@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stun"
+display_name = "Stun Bolt"
+description = "The answer of a perfect shield."
+rune = &""
+kind = 0
+color = Color(1, 0.45, 0.45, 1)
+cost = 0.0
+damage = 8.0
+travel_time = 0.55
+stun_time = 1.0

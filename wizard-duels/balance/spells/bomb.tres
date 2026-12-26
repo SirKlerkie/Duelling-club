@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bomb"
+display_name = "Boom"
+description = "Explodes: half damage in the lanes beside it."
+rune = &"mountains"
+kind = 1
+color = Color(1, 0.5, 0.15, 1)
+cost = 45.0
+damage = 22.0
+travel_time = 1.15
+splash = 0.5
+challenge = &"frozen_hits"
+goal = 10

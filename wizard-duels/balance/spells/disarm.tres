@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"disarm"
+display_name = "Disarm"
+description = "Stops a spell and burns 25 mana."
+rune = &"zigzag"
+kind = 1
+color = Color(1, 0.38, 0.25, 1)
+cost = 28.0
+damage = 10.0
+travel_time = 0.8
+mana_burn = 25.0
+interrupts = true

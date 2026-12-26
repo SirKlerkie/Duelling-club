@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"morph"
+display_name = "Barrel Hex"
+description = "Turns the target into a barrel for a moment."
+rune = &"cup"
+kind = 2
+color = Color(1, 0.75, 0.35, 1)
+cost = 48.0
+damage = 4.0
+travel_time = 1.15
+stun_time = 1.5
+morph = true
+challenge = &"blocks"
+goal = 15

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lift"
+display_name = "Float"
+description = "Lifts the target: no dodging for a moment."
+rune = &"waves"
+kind = 2
+color = Color(1, 0.84, 0.3, 1)
+cost = 17.0
+damage = 5.0
+travel_time = 0.7
+lift_time = 2.2

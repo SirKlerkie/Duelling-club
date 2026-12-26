@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ice"
+display_name = "Freeze"
+description = "Freezes the feet. The next hit does 50% more."
+rune = &"vee"
+kind = 2
+color = Color(1, 0.95, 0.66, 1)
+cost = 19.0
+damage = 6.0
+travel_time = 0.9
+root_time = 1.6
+brittle_time = 3.0

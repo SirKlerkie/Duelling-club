@@ -1,0 +1,14 @@
+# The wizards of the ladder, from the first one to the champion.
+# use = 1: the names on the left (from Harry Potter). use = 2: our own names, for a Play Store release.
+# Per wizard: name; title; picture (art/sprites/<picture>_idle.webp, leave out to keep the normal one).
+use = 1
+ladder = Teachers & legends | The ladder
+1 = Neville Longbottom; Herbology teacher | Pip Candlewick; The Nervous Apprentice
+2 = Rolanda Hooch; Flying teacher | Dash Quickwick; The Sprinter
+3 = Aurora Sinistra; Astronomy teacher | Morwen Frostvale; The Winter Scholar
+4 = Minerva McGonagall; Transfiguration teacher | Mirra Glass; The Living Mirror
+5 = Gilderoy Lockhart; Famous for his smile | Fenn Foxglove; The Trickster
+6 = Matilda Weasley; Deputy headmistress | Sylla Swift; The Stage Dancer
+7 = Albus Dumbledore; Headmaster | Old Oswin; The Patient One
+8 = Godric Gryffindor; Founder of a house | Ember Ashgrove; The Wildfire
+9 = Lord Voldemort; The Dark Lord; dark | Magister Thorne; The Hall Champion

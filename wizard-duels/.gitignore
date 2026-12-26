@@ -1,0 +1,9 @@
+.godot/
+/android/
+/build/
+/reports/
+*.apk
+*.aab
+*.keystore
+*.tmp
+__pycache__/

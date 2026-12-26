@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Pip Candlewick"
+title = "The Nervous Apprentice"
+sprite = "pip"
+style_name = "Beginner"
+style_hint = "Slow and honest. Learn the runes here."
+max_hp = 85.0
+mana_regen = 10.0
+windup = 1.1
+react_time = 0.5
+think_min = 1.0
+think_max = 1.9
+dodge_chance = 0.2
+shield_chance = 0.0
+counter_chance = 0.0
+aim_chance = 0.6
+spell_weights = {"spark": 5.0, "fire": 2.0}

@@ -1,0 +1,23 @@
+# Spell names. "use" picks the column: 1 = names from the wizarding world, 2 = our own names.
+# The names in column 1 belong to Harry Potter / Hogwarts Legacy: use 2 for the Play Store.
+# A ~ shows where a long word may break on the small buttons.
+use = 1
+spark = Basic Cast | Spark
+fire = Incendio | Fireball
+blast = Confringo | Firebolt
+slash = Diffindo | Razor
+disarm = Expelli~armus | Disarm
+bomb = Bombarda | Boom
+ice = Glacius | Freeze
+lift = Levioso | Float
+slow = Arresto Momentum | Slow Time
+morph = Transfor~mation | Barrel Hex
+pull = Accio | Summon
+push = Depulso | Shove
+slam = Descendo | Slam
+flip = Flipendo | Flip
+pain = Crucio | Agony
+confuse = Imperio | Puppet
+doom = Avada Kedavra | Doom
+shield = Protego | Shield
+stun = Stupefy | Stun Bolt

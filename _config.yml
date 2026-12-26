@@ -1,0 +1,4 @@
+# The game's source code lives in wizard-duels/ but is not part of the website itself.
+# The playable game is in game/.
+exclude:
+  - wizard-duels/

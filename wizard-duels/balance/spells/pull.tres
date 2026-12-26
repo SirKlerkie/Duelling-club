@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pull"
+display_name = "Summon"
+description = "Follows the target and pulls it to your lane."
+rune = &"left_hook"
+kind = 3
+color = Color(0.76, 0.5, 1, 1)
+cost = 24.0
+damage = 4.0
+travel_time = 0.85
+root_time = 0.9
+homing = true
+pulls = true
+challenge = &"counters"
+goal = 25
