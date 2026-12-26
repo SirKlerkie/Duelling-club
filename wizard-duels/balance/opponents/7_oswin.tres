@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Old Oswin"
+title = "The Patient One"
+sprite = "oswin"
+style_name = "Counter mage"
+style_hint = "Waits for your spell and answers with the one that beats it. Draw a spell, then dodge."
+max_hp = 100.0
+mana_regen = 12.5
+windup = 0.9
+react_time = 0.25
+think_min = 1.1
+think_max = 1.9
+dodge_chance = 0.1
+shield_chance = 0.1
+counter_chance = 0.65
+aim_chance = 0.8
+spell_weights = {"spark": 3.0, "disarm": 2.0, "lift": 2.0, "slam": 2.0}

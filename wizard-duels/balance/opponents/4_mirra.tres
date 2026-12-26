@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Mirra Glass"
+title = "The Living Mirror"
+sprite = "mirra"
+style_name = "Reflector"
+style_hint = "Shields at the last moment and stuns you. Cast two quickly: the shield stops only one."
+max_hp = 75.0
+mana_regen = 14.0
+windup = 0.9
+react_time = 0.25
+think_min = 1.5
+think_max = 2.4
+dodge_chance = 0.1
+shield_chance = 0.5
+counter_chance = 0.0
+aim_chance = 0.7
+late_shield = true
+spell_weights = {"spark": 4.0, "slash": 2.0, "slow": 2.0}

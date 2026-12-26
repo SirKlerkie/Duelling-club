@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fire"
+display_name = "Fireball"
+description = "Heavy fire that keeps burning."
+rune = &"caret"
+kind = 1
+color = Color(1, 0.42, 0.32, 1)
+cost = 32.0
+damage = 14.0
+travel_time = 1.1
+burn_damage = 9.0
+burn_time = 3.0

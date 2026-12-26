@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"push"
+display_name = "Shove"
+description = "Fast push: moves the target and stops a spell."
+rune = &"right_hook"
+kind = 3
+color = Color(0.74, 0.5, 1, 1)
+cost = 25.0
+damage = 11.0
+travel_time = 0.55
+pushes = true
+interrupts = true

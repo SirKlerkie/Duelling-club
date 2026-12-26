@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ember Ashgrove"
+title = "The Wildfire"
+sprite = "ember"
+style_name = "Barrage"
+style_hint = "Fires across several lanes, and explosions reach further. Strike during the pause."
+max_hp = 95.0
+mana_regen = 15.0
+windup = 0.6
+react_time = 0.35
+think_min = 1.4
+think_max = 2.2
+dodge_chance = 0.3
+shield_chance = 0.1
+counter_chance = 0.1
+aim_chance = 0.85
+volley = 3
+volley_moves = true
+spell_weights = {"fire": 4.0, "bomb": 2.0, "spark": 3.0, "blast": 2.0}

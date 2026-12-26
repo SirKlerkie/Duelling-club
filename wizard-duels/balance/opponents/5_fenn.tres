@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Fenn Foxglove"
+title = "The Trickster"
+sprite = "fenn"
+style_name = "Bluffer"
+style_hint = "Runes may fade or change. Do not react too early."
+max_hp = 95.0
+mana_regen = 14.0
+windup = 0.85
+react_time = 0.35
+think_min = 0.8
+think_max = 1.5
+dodge_chance = 0.35
+shield_chance = 0.1
+counter_chance = 0.1
+aim_chance = 0.8
+feint_chance = 0.5
+spell_weights = {"spark": 2.0, "morph": 1.0, "fire": 3.0, "flip": 2.0, "lift": 2.0}

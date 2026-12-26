@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"slam"
+display_name = "Slam"
+description = "Double damage against a floating wizard."
+rune = &"down"
+kind = 3
+color = Color(0.72, 0.42, 1, 1)
+cost = 28.0
+damage = 15.0
+travel_time = 0.8
+lifted_bonus = 3.0
+challenge = &"lifted_hits"
+goal = 5

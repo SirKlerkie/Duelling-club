@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Morwen Frostvale"
+title = "The Winter Scholar"
+sprite = "morwen"
+style_name = "Freeze and strike"
+style_hint = "Freezes your feet, then strikes. Melt the ice with a red spell."
+max_hp = 90.0
+mana_regen = 11.0
+windup = 1.05
+react_time = 0.4
+think_min = 1.1
+think_max = 1.9
+dodge_chance = 0.25
+shield_chance = 0.1
+counter_chance = 0.1
+aim_chance = 0.75
+exploits_chill = true
+spell_weights = {"spark": 3.0, "ice": 5.0, "slow": 2.0, "slash": 2.0}

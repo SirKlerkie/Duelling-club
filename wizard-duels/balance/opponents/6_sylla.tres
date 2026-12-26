@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OpponentData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/opponent_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Sylla Swift"
+title = "The Stage Dancer"
+sprite = "sylla"
+style_name = "Dancer"
+style_hint = "Steps aside while casting. Watch the feet, not the rune."
+max_hp = 90.0
+mana_regen = 12.5
+windup = 0.85
+react_time = 0.3
+think_min = 0.8
+think_max = 1.4
+dodge_chance = 0.4
+shield_chance = 0.05
+counter_chance = 0.05
+aim_chance = 0.7
+windup_step_chance = 0.6
+spell_weights = {"spark": 2.0, "push": 3.0, "blast": 3.0, "lift": 2.0}

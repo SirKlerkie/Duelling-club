@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SpellData" format=3]
+
+[ext_resource type="Script" path="res://scripts/duel/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shield"
+display_name = "Shield"
+description = "Blocks one spell. In time: answers with a stunning bolt."
+rune = &"circle"
+kind = 0
+color = Color(0.65, 0.75, 1, 1)
+cost = 20.0
+shield_time = 1.3
