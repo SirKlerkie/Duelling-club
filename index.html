@@ -43,7 +43,7 @@ header{background:linear-gradient(90deg,#13112aee 0,#13112a99 45%,#13112a55 100%
 .top{display:flex;align-items:center;gap:16px;padding:18px 0 8px;flex-wrap:wrap}
 .crest{width:76px;height:76px;flex:none;filter:drop-shadow(0 4px 10px #000a)}
 .top{padding-top:22px}.brand h1{text-shadow:0 2px 12px #000}.brand p{text-shadow:0 1px 6px #000}.brand .pre{font:700 14px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 6px #000;margin-bottom:2px}
-nav button{white-space:nowrap}nav button .ti{width:22px;height:22px;vertical-align:-5px;margin-right:7px}nav button img{width:22px;height:22px;vertical-align:-5px;margin-right:7px}
+nav button{white-space:nowrap;flex:none}nav button .ti{width:22px;height:22px;vertical-align:-5px;margin-right:7px}nav button img{width:22px;height:22px;vertical-align:-5px;margin-right:7px}
 .brand{flex:1 1 260px}.brand h1{font-size:clamp(28px,4vw,40px);letter-spacing:.02em}
 .brand p{margin:2px 0 0;color:var(--dim)}
 .me{margin-left:auto;display:flex;align-items:center;gap:10px}
@@ -65,6 +65,7 @@ nav .n{background:var(--red);color:#fff;border-radius:10px;padding:0 7px;font:70
       <button role="tab" data-v="players"><img src="img/tab2.webp" alt="">Leaderboard</button>
       <button role="tab" data-v="tournaments"><img src="img/tab3.webp" alt="">Tournaments</button>
       <button role="tab" data-v="clips"><img src="img/tab5.webp" alt="">Clips</button>
+      <button role="tab" data-v="game"><img src="img/tab7.webp" alt="">Wizard Duels</button>
       <button role="tab" data-v="rules"><img src="img/tab6.webp" alt="">Rules</button>
       <button role="tab" data-v="admin" hidden><img src="img/tab4.webp" alt="">Admin<span class="n" id="flags" hidden></span></button>
     </nav>
@@ -99,6 +100,26 @@ form.panel{display:grid;gap:12px}
 label.f{display:grid;gap:4px;font-size:15px;color:var(--dim)}
 </style>
 <main class="wrap" id="main"><p class="muted">Loading…</p></main>
+<!-- Wizard Duels stands outside #main, because #main is redrawn every 20 seconds and that would restart the game. -->
+<main class="wrap" id="game" hidden>
+  <div class="gwrap">
+    <div class="gstage" id="gstage">
+      <div class="gbar"><button class="small" id="gclose">← Back to the club</button></div>
+      <button class="gposter" id="gplay" aria-label="Play Wizard Duels"><span class="pl">▶</span><span class="gsize">Play · 16 MB the first time</span></button>
+    </div>
+    <div class="panel ginfo">
+      <h2>Wizard Duels</h2>
+      <p>A small game for in between real duels. Draw a rune to cast a spell, and swipe to step out of the way.</p>
+      <ul>
+        <li><b>Random player:</b> duel a random member of the club. Everyone who signs up on this site becomes an opponent, played by the computer.</li>
+        <li><b>Teachers &amp; legends:</b> climb a ladder of nine teachers and famous wizards, each with their own way of fighting.</li>
+        <li><b>Spells:</b> choose four out of sixteen to take into a duel. Ten of them unlock through challenges.</li>
+        <li><b>Daily duel:</b> everyone gets the same duel each day. Only your first try counts, and you can copy your score to share it on Discord.</li>
+      </ul>
+      <p class="muted">You don't need to log in. Your progress is saved in this browser only, and it does not count for the leaderboard.</p>
+    </div>
+  </div>
+</main>
 <footer><div class="thanks"><svg viewBox="0 0 2048 512" role="img" aria-label="Made possible by The Sapphire Order">
   <image href="img/footer.webp" width="2048" height="512"/>
   <defs><path id="rib1" d="M860 202 C1050 198 1300 241 1620 266"/><path id="rib2" d="M860 272 C1050 268 1300 311 1620 336"/>
@@ -197,6 +218,18 @@ iframe.cmedia{display:block}
 .vsbig{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center}
 .vsbig>div{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.vsbig b{font:800 40px Cinzel,serif;color:var(--gold)}.vsbig .av{width:48px;height:48px}
 .vsbig span{width:100%;color:var(--dim);font-size:14px}.vsmid{font:700 16px Cinzel,serif;color:var(--dim);display:block!important}.vsmid small{font:500 13px "Alegreya Sans",sans-serif}
+.gwrap{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.gstage{height:min(820px,calc(100vh - 60px));min-height:480px;aspect-ratio:9/16;max-width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--night);display:flex;flex-direction:column}
+.gstage iframe{display:block;flex:1;width:100%;border:0}.gbar{display:none;padding:6px 8px}
+.gposter{flex:1;width:100%;border-radius:0;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(#13112a33,#13112a99),url(img/wizard-duels.webp) center/cover}
+.gposter:hover{background:linear-gradient(#13112a11,#13112a77),url(img/wizard-duels.webp) center/cover}.gposter[hidden]{display:none}
+.gposter .pl{width:84px;height:84px;border-radius:50%;background:#000a;border:2px solid var(--gold);display:grid;place-items:center;font-size:34px;color:var(--gold);padding-left:6px}
+.gsize{background:#000a;border-radius:20px;padding:4px 14px}
+.ginfo{flex:1 1 300px;max-width:440px}.ginfo ul{padding-left:20px}.ginfo p:last-child{margin-bottom:0}
+@media(max-width:860px){.gstage{height:auto;min-height:0;width:100%;max-width:360px}.ginfo{max-width:none;flex-basis:100%}}
+body.playing{overflow:hidden}
+body.playing .gstage{position:fixed;inset:0;z-index:8;width:auto;height:auto;max-width:none;aspect-ratio:auto;border:0;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.playing .gbar{display:block}
 .setup{max-width:720px}.setup code{background:#0e0d22;padding:2px 6px;border-radius:5px}
 </style>
 
@@ -483,7 +516,7 @@ function vSetup() {
       <label class="f">Your in-game name<input id="suName" required minlength="2" maxlength="40" autocomplete="off" placeholder="Your character's name, exactly as in the game"></label>
       <div class="f">Your house${housePick('suHouse', '')}</div>
       <button class="gold">Create my profile</button>
-      <p class="muted" style="margin:0;font-size:15px">Logged in as ${esc(me().name)} on Discord. You can change your name or house later on your profile. Each in-game name can only be used once.</p>
+      <p class="muted" style="margin:0;font-size:15px">Logged in as ${esc(me().name)} on Discord. You can change your name or house later on your profile. Each in-game name can only be used once. Your in-game name also appears as an opponent in our Wizard Duels game.</p>
     </form></div>`;
 }
 
@@ -549,7 +582,7 @@ function vRules() {
       </ol>
     </section>
     <section id="privacy"><h2>Privacy</h2>
-      <p>When you log in, the site stores your Discord name and profile picture, the in-game name and house you choose, and what you do here: your duels, results, reports and clips. Your Discord name is only shown on your profile and to admins. Nothing is sold or shared. You can delete your account at any time on your profile page; your past results then stay, but under the name "Deleted wizard".</p>
+      <p>When you log in, the site stores your Discord name and profile picture, the in-game name and house you choose, and what you do here: your duels, results, reports and clips. Your Discord name is only shown on your profile and to admins. Your in-game name is also used to make you an opponent in the Wizard Duels game on this site, where a computer plays your wizard. Nothing is sold or shared. You can delete your account at any time on your profile page; your past results then stay, but under the name "Deleted wizard".</p>
       <p class="muted">Admins: ${admins}. The rules can change; check this page now and then.</p>
     </section>
   </div><aside id="report">${form}</aside></div>`;
@@ -609,9 +642,36 @@ function render() {
   document.querySelectorAll('nav [data-v]').forEach(b => b.setAttribute('aria-selected', b.dataset.v === view));
   const ban = me() && me().is_banned ? `<div class="nudge bad">Your account is blocked from the Duelling Club${me().ban_reason ? ': ' + esc(me().ban_reason) : ''}. Contact an admin if you think this is a mistake.</div>` : '';
   const setup = user && me() && !me().char_name && !me().is_banned && view !== 'rules';
+  main.hidden = view === 'game'; $('#game').hidden = view !== 'game';
+  if (view === 'game') { main.innerHTML = ''; sendPlayers(); return; }
+  stopGame();
   main.innerHTML = ban + (setup ? vSetup : view.startsWith('player/') ? vPlayer : { duels: vDuels, players: vPlayers, tournaments: vTournaments, clips: vClips, rules: vRules, admin: vAdmin }[view] || vDuels)();
 }
-function go(v) { view = v; history.replaceState(null, '', '#' + view); render(); window.scrollTo(0, 0); }
+// Wizard Duels: the game itself is a separate page in game/. It only loads after a tap on Play, and stops when you leave the tab.
+// On phones it fills the screen, and the phone's own back button closes the game instead of leaving the site.
+// Every registered member is an opponent in the game. The game asks for the list when it has started, and gets it again after each refresh.
+// It is open to visitors who are not logged in, so only send what the leaderboard already shows to everyone: no Discord name or picture.
+function sendPlayers() {
+  const w = $('#gstage iframe')?.contentWindow; if (!w) return;
+  // link = the page in the challenge that players can paste in Discord after they beat a member.
+  const players = D.profiles.filter(p => p.char_name && !p.deleted && !p.is_banned).map(p => ({ id: p.id, name: p.char_name })).slice(0, 500);
+  w.postMessage({ type: 'wizard-duels-players', me: user?.id || '', players, link: 'https://sirklerkie.github.io/Duelling-club/#duels' }, location.origin);
+}
+addEventListener('message', e => { if (e.origin === location.origin && e.source === $('#gstage iframe')?.contentWindow && e.data?.type === 'wizard-duels-ready') sendPlayers(); });
+function playGame() {
+  if ($('#gstage iframe')) return;
+  if (!('DecompressionStream' in window)) { toast('Your browser is too old for this game. Please update it.', true); return; }
+  const f = document.createElement('iframe');
+  f.src = 'game/index.html'; f.title = 'Wizard Duels'; f.allow = 'autoplay; clipboard-write'; f.onload = () => f.focus();
+  $('#gplay').hidden = true; $('#gstage').append(f);
+  if (matchMedia('(max-width:860px), (pointer:coarse)').matches) { document.body.classList.add('playing'); history.pushState({ game: 1 }, ''); }
+  else $('#gstage').scrollIntoView({ block: 'center' });
+}
+function stopGame() { $('#gstage iframe')?.remove(); $('#gplay').hidden = false; document.body.classList.remove('playing'); }
+$('#gplay').onclick = playGame;
+$('#gclose').onclick = () => history.back();
+addEventListener('popstate', () => { if (document.body.classList.contains('playing')) stopGame(); });
+function go(v) { view = v; history.replaceState(null, '', '#' + view); render(); $('nav [aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); window.scrollTo(0, 0); }
 document.querySelectorAll('nav [data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 document.querySelector('footer').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); go('rules'); if (a.dataset.go !== 'rules') setTimeout(() => $('#' + a.dataset.go)?.scrollIntoView({ behavior: 'smooth' }), 50); });
 main.addEventListener('click', e => {
