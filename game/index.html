@@ -110,6 +110,24 @@ body {
 		</div>
 
 		<script>
+// Spelers van de duelwebsite: de site stuurt de lijst, de game haalt hem hier op (scripts/players.gd).
+window.wizardDuels = {
+	latest: '', receive: null,
+	listen: function (receive) {
+		this.receive = receive;
+		if (this.latest) { receive(this.latest); }
+		if (window.parent !== window) { window.parent.postMessage({ type: 'wizard-duels-ready' }, window.location.origin); }
+	},
+};
+window.addEventListener('message', function (e) {
+	if (e.origin !== window.location.origin || e.source !== window.parent || !e.data || e.data.type !== 'wizard-duels-players') { return; }
+	const text = JSON.stringify(e.data);
+	if (text === window.wizardDuels.latest) { return; }
+	window.wizardDuels.latest = text;
+	if (window.wizardDuels.receive) { window.wizardDuels.receive(text); }
+});
+</script>
+<script>
 // index.wasm and index.pck are stored gzipped; unpack them while they download.
 (function () {
 	const realFetch = window.fetch.bind(window);
@@ -141,7 +159,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4004980,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4024832,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
