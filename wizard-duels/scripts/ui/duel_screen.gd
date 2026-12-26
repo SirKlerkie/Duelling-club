@@ -235,6 +235,9 @@ func _pause() -> void:
 	if _daily_counts:
 		col.add_child(UiStyle.label("This is your try for today. Giving up counts as a loss.", 27, UiStyle.PEN))
 	col.add_child(UiStyle.button("CONTINUE", _resume))
+	col.add_child(UiStyle.button("SOUND", func() -> void:
+		sfx.play(&"button")
+		add_child(SoundPanel.new(sfx)), false))
 	col.add_child(UiStyle.button(_give_up_text(), _give_up, false))
 
 

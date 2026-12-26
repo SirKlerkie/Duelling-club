@@ -142,3 +142,18 @@ func test_opponents_get_easier_after_losses_and_harder_after_wins() -> void:
 func test_rematch_text_after_a_loss() -> void:
 	assert_str(Challenge.discord_text("Bob", false)).contains("your wizard just beat me")
 	assert_str(Challenge.discord_text("Bob", true)).not_contains("just beat me")
+
+
+func test_volume() -> void:
+	# The start setting plays every sound exactly as loud as the list in Sfx.
+	assert_float(Sfx.loudness(&"hit")).is_equal_approx(1.0, 0.001)
+	Progress.volume[&"menu"] = 0.0
+	assert_float(Sfx.loudness(&"button")).is_equal(0.0)
+	assert_float(Sfx.loudness(&"hit")).is_equal_approx(1.0, 0.001)
+	# Survives saving, and a broken or old save gives the start setting.
+	var saved: Variant = JSON.parse_string(JSON.stringify(Progress.volume))
+	assert_dict(Progress._volumes(saved)).is_equal(Progress.volume)
+	Progress.volume = Progress.VOLUME_START.duplicate()
+	for broken: Variant in [null, [], {"all": "loud"}]:
+		assert_dict(Progress._volumes(broken)).is_equal(Progress.VOLUME_START)
+	assert_float(Progress._volumes({"all": 7.0})[&"all"]).is_equal(1.0)

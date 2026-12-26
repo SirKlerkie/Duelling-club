@@ -36,6 +36,7 @@ Godot 4.7-project (GL Compatibility, GDScript), staand, voor Android. Duels van 
 - Vechtstijlen: groep "Fighting style" in `opponent_data.gd`; tests in `tests/unit/test_styles.gd`.
 - `scripts/daily.gd`: datum (UTC) bepaalt tegenstander, twist en dobbelstenen. De eerste poging telt. Verander de ladder of twists niet midden op een dag: dan krijgt niet iedereen hetzelfde duel.
 - `scripts/ui/duel_screen.gd`: tekent het duel; `menu_screen.gd`: menu; `main.gd`: wisselt schermen.
+- Geluid: `scripts/sfx.gd`. Hoe hard: `Progress.volume` (alles, duels, knoppen; 75% = de sterktes in `SOUNDS`), in te stellen in `scripts/ui/sound_panel.gd` vanaf het startscherm en het pauzemenu. Komt er muziek bij, geef die daar een eigen schuif.
 - `scripts/progress.gd`: opslag in `user://progress.json`.
 
 ## Art

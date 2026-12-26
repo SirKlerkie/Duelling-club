@@ -66,10 +66,10 @@ func _ready() -> void:
 	col.add_child(small)
 	var sound := UiStyle.button(_sound_text(), func() -> void: pass, false)
 	sound.pressed.connect(func() -> void:
-		Progress.sound = not Progress.sound
-		Progress.save_file()
-		sound.text = _sound_text()
-		sfx.play(&"button"))
+		sfx.play(&"button")
+		var panel := SoundPanel.new(sfx)
+		panel.closed.connect(func() -> void: sound.text = _sound_text())
+		add_child(panel))
 	small.add_child(UiStyle.button("How to play", _press.bind(practice_chosen), false))
 	small.add_child(sound)
 	small.add_child(UiStyle.button("FPS", func() -> void:
@@ -117,7 +117,7 @@ func _press(what: Signal, id: Variant = null) -> void:
 
 
 func _sound_text() -> String:
-	return "Sound: on" if Progress.sound else "Sound: off"
+	return "Sound" if Progress.sound else "Sound: off"
 
 
 func _process(delta: float) -> void:
